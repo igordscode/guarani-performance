@@ -1,13 +1,46 @@
-# Visual system
-Public brand specification. Spanish (Paraguay). Deep green #123D32, night #09271F, gold #A27E39, light gold #D3B575, ivory #F5F3ED.
-Photography: editorial sports realism, natural anatomy, restrained cinematic light, no embedded text, no third-party logos or endorsement, no invented app screens.
-Asset contract: public/images/*.webp; descriptive alt text; responsive crops; retain original separately.
-Home: athlete with racket in training environment, right-weighted composition, left negative space, 16:9.
-Padel: athlete ready on court, 16:9.
-Gym: athlete performing controlled dumbbell row, 16:9.
-Personalized: coach and athlete reviewing plan, 4:5.
-Coaching: coach observing controlled lunge, 4:5.
-Upper Lower: athlete preparing at rack, 4:5.
-Academy: notebook, tablet with blank screen, bottle and band, ivory/green still life, 16:9.
-Nutrition: food and hydration editorial still life. Supplements: unbranded containers and notebook, no claims. Match day: racket, towel, water and court bag.
-These are reconstructed production briefs, not verbatim historical prompts. No binary assets have been verified in this repository.
+# Guaraní Performance Lab — Sistema visual V2
+
+## Fundamento
+
+- Marca: Guaraní Performance Lab.
+- Firma: **Tu potencial. En evolución.**
+- Pilares: **Entrenamiento. Ciencia. Rendimiento.**
+- Dirección creativa: **The Art of Performance.**
+- Idioma: español de Paraguay, con voseo natural.
+
+## Tokens de color
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| Carbon Black | `#080B08` | Fondo y base de alto contraste. |
+| Performance Gold | `#DDB54C` | Firma, énfasis y llamadas principales. |
+| Pure White | `#F5F5F5` | Texto y superficies oscuras. |
+| Deep Green | `#09271F` | Secciones institucionales y narrativa. |
+| Electric Lime | `#B5FF00` | Foco visible accesible; no se usa como decoración. |
+| Editorial Paper | `#E9E7DF` | Superficie del selector para contraste de lectura. |
+
+Los tokens oficiales solicitados están declarados en `app/globals.css`. El color de papel es un apoyo editorial, no reemplaza la paleta principal. Tipografía: display condensada de sistema con alternativas nativas; texto corrido Arial/Helvetica. No se incorporaron fuentes externas ni licencias adicionales.
+
+## Marca y activos
+
+| Archivo público | Origen | Uso |
+| --- | --- | --- |
+| `public/images/guarani-wordmark.webp` | `Identidade visual/Logo Dourado Guaraní Performance Lab-1.png` del workspace proporcionado por Igor. | Wordmark oficial horizontal en navegación; conserva la forma del raster maestro. |
+| `public/images/padel-focus.webp` | `Identidade visual/Posts/Padel Athlete’s Pre-Match Focus-2.png` del workspace proporcionado por Igor. | Fotografía de portada en Home y Padel; optimizada a WebP para web. |
+
+Los originales permanecen en la carpeta de identidad. El wordmark de origen tiene fondo negro, integrado visualmente con `mix-blend-mode: screen`; no se redibujó la marca. El repositorio no contiene todavía la familia completa de fotos aprobadas del Build Pack. No se usan imágenes externas, mockups ni documentos del paquete pago.
+
+## Componentes editoriales
+
+- Firma común y navegación: `app/layout.tsx`.
+- Home multivertical: `app/page.tsx`.
+- Landing Padel: `components/PadelLanding.tsx`.
+- Orientador comercial: `components/ProgramSelector.tsx`.
+- Fichas y estados de productos conservan las rutas existentes `/programas/[slug]`.
+- Las verticales Gym y Academy permanecen separadas como secciones en desarrollo; Football y Combat se identifican como futuras, sin prometer disponibilidad.
+
+La composición utiliza márgenes amplios, títulos editoriales, líneas de navegación y divisiones funcionales. El verde eléctrico queda reservado al foco visible. Movimiento discreto; `prefers-reduced-motion` desactiva animaciones y desplazamiento suave.
+
+## Límites de publicación
+
+Los precios se muestran como valores aprobados para una prueba futura, no como evidencia de demanda. No hay checkout ni enlace de WhatsApp activo. El paquete de entrenamiento, las credenciales y la lista de interés están en revisión; el sitio comunica estos estados y no ofrece materiales pagos.

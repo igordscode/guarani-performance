@@ -1,3 +1,60 @@
 import Link from 'next/link';
-const tracks=[{name:'Padel',desc:'Preparación física para la cancha.',slug:'padel',label:'01 / CANCHA'},{name:'Gym',desc:'Fuerza, técnica y progresión.',slug:'gym',label:'02 / FUERZA'},{name:'Academy',desc:'Fundamentos del rendimiento.',slug:'academy',label:'03 / CONOCIMIENTO'}];
-export default function Home(){return <main className="editorial-home"><section className="editorial-hero photographic-hero"><div className="editorial-copy"><p className="eyebrow">GUARANI / PERFORMANCE SYSTEM</p><h1>Entrená con método.<br/><em>Rendí con propósito.</em></h1><p>Preparación física y educación deportiva. Encontrá una forma de entrenar que se adapte a tu objetivo.</p><Link className="cta" href="#modalidades">Explorá los programas</Link></div><div className="motion-art" aria-hidden="true"><svg viewBox="0 0 420 320"><rect x="48" y="24" width="324" height="272" rx="8" fill="#164e3e" stroke="#9ab7a7"/><path d="M48 160H372M48 94H372M48 226H372M210 24V94M210 226V296" stroke="#9ab7a7" fill="none"/><path className="motion-path" d="M115 245Q210 65 305 245" stroke="#d3b575" strokeWidth="3" strokeDasharray="8 9" fill="none"/><circle className="motion-dot" cx="115" cy="245" r="9" fill="#f5f3ed"/><circle cx="305" cy="245" r="16" fill="none" stroke="#d3b575"/></svg><span>GPL / MOVEMENT STUDY 01</span></div></section><section className="editorial-strip"><span>01 / PREPARACIÓN</span><span>02 / PROGRESIÓN</span><span>03 / APRENDIZAJE</span></section><section className="section editorial-section" id="modalidades"><p className="eyebrow">ELEGÍ TU CAMINO</p><h2>Tu objetivo. Tu sistema.</h2><div className="editorial-tracks">{tracks.map(t=><Link className={'track photographic-track track-'+t.slug} href={'/'+t.slug} key={t.slug}><span>{t.label}</span><div className="track-art" aria-hidden="true">{t.slug==='padel'?'◉':t.slug==='gym'?'▰':'▤'}</div><h3>{t.name}</h3><p>{t.desc}</p><b>Explorar ↗</b></Link>)}</div></section><section className="section editorial-method"><p className="eyebrow">EL MÉTODO</p><h2>Menos improvisación. Más intención.</h2><p>Elegí un programa, organizá tus sesiones y registrá tu evolución. La constancia y la adaptación individual son parte del proceso.</p><Link href="/padel" className="cta">Conocé Padel Performance</Link></section></main>}
+
+const verticals = [
+  { number: '01', title: 'Padel', note: 'Preparación para lo que pasa entre partidos.', href: '/padel', className: 'vertical-padel', status: 'DISPONIBLE PARA CONOCER' },
+  { number: '02', title: 'Gym', note: 'Fuerza y progresión con una dirección clara.', href: '/gym', className: 'vertical-gym', status: 'EXPLORAR' },
+  { number: '03', title: 'Academy', note: 'Conocimiento para entrenar con criterio.', href: '/academy', className: 'vertical-academy', status: 'EXPLORAR' },
+];
+
+export default function Home() {
+  return (
+    <main className="site-shell home-page">
+      <section className="home-hero">
+        <div className="home-hero-copy">
+          <p className="eyebrow"><span className="eyebrow-mark" /> THE ART OF PERFORMANCE</p>
+          <h1>Tu potencial.<br /><em>En evolución.</em></h1>
+          <p className="home-lede">Entrenamiento con propósito, ciencia y rendimiento para acompañar lo que querés hacer.</p>
+          <div className="hero-actions">
+            <Link className="button button-gold" href="/padel">Descubrí Guaraní Padel <span aria-hidden="true">↗</span></Link>
+            <a className="text-link" href="#verticales">Conocé las verticales <span aria-hidden="true">↓</span></a>
+          </div>
+          <div className="home-signature"><span>ENTRENAMIENTO</span><i /> <span>CIENCIA</span><i /> <span>RENDIMIENTO</span></div>
+        </div>
+        <div className="home-hero-image" role="img" aria-label="Jugador de pádel concentrado antes de entrar en la cancha">
+          <div className="image-caption"><span>01 — PREPARACIÓN</span><span>FUERA DE LA CANCHA</span></div>
+        </div>
+        <div className="home-index" aria-hidden="true">GPL / 001</div>
+      </section>
+
+      <section className="brand-statement" id="verticales">
+        <p className="eyebrow">UNA MARCA. DIFERENTES CAMINOS.</p>
+        <div className="statement-row"><h2>Entrená con<br /><em>una dirección.</em></h2><p>Una misma mirada sobre el rendimiento. Programas y contenidos organizados por deporte, objetivo y nivel de acompañamiento.</p></div>
+      </section>
+
+      <section className="vertical-grid" aria-label="Verticales de Guaraní Performance Lab">
+        {verticals.map((vertical) => (
+          <Link className={`vertical-card ${vertical.className}`} href={vertical.href} key={vertical.number}>
+            <span className="vertical-number">{vertical.number} / GPL</span>
+            <span className="vertical-orbit" aria-hidden="true"><span /></span>
+            <span className="vertical-status">{vertical.status}</span>
+            <h3>{vertical.title}</h3>
+            <p>{vertical.note}</p>
+            <span className="vertical-arrow" aria-hidden="true">↗</span>
+          </Link>
+        ))}
+      </section>
+
+      <section className="expansion-band">
+        <span className="eyebrow">EN DESARROLLO</span>
+        <p>Football <i /> Combat</p>
+        <span>Las próximas verticales de Guaraní.</span>
+      </section>
+
+      <section className="home-method">
+        <div><p className="eyebrow">EL SISTEMA</p><h2>Menos improvisación.<br /><em>Más intención.</em></h2></div>
+        <div className="method-steps"><p><span>01</span> Elegí un camino que se acerque a tu objetivo.</p><p><span>02</span> Seguí una estructura clara y registrá tu proceso.</p><p><span>03</span> Ajustá el recorrido según tu contexto y el acompañamiento elegido.</p></div>
+      </section>
+      <section className="closing-cta"><p className="eyebrow">GUARANÍ PADEL</p><h2>El partido empieza<br /><em>entre partidos.</em></h2><Link className="button button-light" href="/padel">Conocé la propuesta <span aria-hidden="true">↗</span></Link></section>
+    </main>
+  );
+}

@@ -1,7 +1,23 @@
-# Guarani Performance Lab
+# Guaraní Performance Lab
 
-Independent storefront prototype. Next.js App Router, TypeScript, Spanish (Paraguay).
+Sitio en Next.js App Router y TypeScript, en español de Paraguay.
 
-Run npm install, npm run dev, npm run typecheck, npm run build.
+## Preview local
 
-Commercial release disabled. No checkout, personal data collection, or paid materials in this repository. Images and professional review pending. Build not yet verified.
+```bash
+npm install
+npm run dev
+```
+
+Abrí `http://localhost:3000`; la landing prioritaria está en `/padel`.
+
+## Verificación
+
+```bash
+npm run typecheck
+npm run build
+```
+
+La implementación comercial permanece en modo pre-lanzamiento: pagos, recopilación de datos y WhatsApp están desactivados. Los productos y credenciales siguen sujetos a revisión. No publiques documentos internos ni archivos completos del programa en `public/`.
+
+Ver [visual-system.md](./docs/visual-system.md) para tokens y procedencia de activos, y [website-v2-report.md](./docs/website-v2-report.md) para el registro de esta entrega y sus limitaciones.
