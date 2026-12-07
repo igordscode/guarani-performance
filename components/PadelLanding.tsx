@@ -63,7 +63,7 @@ export default function PadelLanding() {
           <h1>El partido<br />empieza <em>entre</em><br /><em>partidos.</em></h1>
           <p className="padel-hero-lede">Prepará tu físico entre partidos, con una estructura de cuatro semanas que complementa tu rutina de pádel.</p>
           <div className="hero-actions">
-            <a className="button button-gold" href="#planes">Conocé los programas <span aria-hidden="true">↓</span></a>
+            <a className="button button-gold" href="#planes" data-commerce-event="cta_click" data-analytics-cta="padel_plans_hero">Conocé los programas <span aria-hidden="true">↓</span></a>
             <a className="text-link" href="#metodo">Cómo funciona</a>
           </div>
           <p className="hero-small-note">PARA JUGADORES RECREATIVOS ADULTOS <span>·</span> CONTENIDO EN REVISIÓN</p>
@@ -133,7 +133,7 @@ export default function PadelLanding() {
               <p className="offer-price"><strong>{offer.price}</strong><span>{offer.period}</span></p>
               <ul>{offer.items.map((item) => <li key={item}>{item}</li>)}</ul>
               <p className="offer-note">{offer.note}</p>
-              <Link className={offer.featured ? 'button button-gold' : 'button button-outline'} href={`/programas/${offer.slug}`}>Ver formato <span aria-hidden="true">↗</span></Link>
+              <Link className={offer.featured ? 'button button-gold' : 'button button-outline'} href={`/programas/${offer.slug}`} data-commerce-event="offer_select" data-product={offer.slug}>Ver formato <span aria-hidden="true">↗</span></Link>
             </article>
           ))}
         </div>

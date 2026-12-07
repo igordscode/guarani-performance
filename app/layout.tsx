@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import './globals.css';
 import CommerceTelemetry from '../components/CommerceTelemetry';
+import GoogleTagManager from '../components/GoogleTagManager';
 
 export const metadata: Metadata = {
   title: { default: 'Guaraní Performance Lab | Tu potencial. En evolución.', template: '%s | Guaraní Performance Lab' },
@@ -21,6 +22,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <a className="skip-link" href="#contenido">Saltar al contenido</a>
         <CommerceTelemetry />
+        <GoogleTagManager />
         <header className="site-header">
           <Link className="brand-lockup" href="/" aria-label="Guaraní Performance Lab, inicio">
             <Image src="/images/guarani-wordmark.webp" alt="Guaraní Performance Lab" width={240} height={80} priority />

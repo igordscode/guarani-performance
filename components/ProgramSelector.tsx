@@ -54,7 +54,7 @@ export default function ProgramSelector() {
             {needsReview && <p>Por tu experiencia o disponibilidad, conviene una revisión de elegibilidad antes de iniciar.</p>}
             {mismatch && <p>Esta opción supera la inversión que indicaste. No te recomendamos elegir automáticamente una modalidad menos adecuada.</p>}
             <p className="selector-caveat">Es una orientación comercial, no una prescripción ni evaluación física. La compra sigue deshabilitada.</p>
-            <div className="selector-result-actions"><Link className="button button-gold" href={`/programas/${product.slug}`}>Ver formato <span aria-hidden="true">↗</span></Link><button type="button" className="selector-restart" onClick={() => setAnswers([])}>Empezar de nuevo</button></div>
+            <div className="selector-result-actions"><Link className="button button-gold" href={`/programas/${product.slug}`} data-commerce-event="cta_click" data-analytics-cta="padel_recommendation">Ver formato <span aria-hidden="true">↗</span></Link><button type="button" className="selector-restart" onClick={() => setAnswers([])}>Empezar de nuevo</button></div>
           </div>
         )}
       </div>

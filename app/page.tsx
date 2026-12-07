@@ -15,7 +15,7 @@ export default function Home() {
           <h1>Tu potencial.<br /><em>En evolución.</em></h1>
           <p className="home-lede">Entrenamiento con propósito, ciencia y rendimiento para acompañar lo que querés hacer.</p>
           <div className="hero-actions">
-            <Link className="button button-gold" href="/padel">Descubrí Guaraní Padel <span aria-hidden="true">↗</span></Link>
+            <Link className="button button-gold" href="/padel" data-commerce-event="cta_click" data-analytics-cta="home_padel_hero">Descubrí Guaraní Padel <span aria-hidden="true">↗</span></Link>
             <a className="text-link" href="#verticales">Conocé las verticales <span aria-hidden="true">↓</span></a>
           </div>
           <div className="home-signature"><span>ENTRENAMIENTO</span> <span>CIENCIA</span> <span>RENDIMIENTO</span></div>
@@ -33,7 +33,7 @@ export default function Home() {
 
       <section className="vertical-grid" aria-label="Verticales de Guaraní Performance Lab">
         {verticals.map((vertical) => (
-          <Link className={`vertical-card ${vertical.className}`} href={vertical.href} key={vertical.title}>
+          <Link className={`vertical-card ${vertical.className}`} href={vertical.href} key={vertical.title} data-commerce-event="cta_click" data-analytics-cta={`home_${vertical.title.toLowerCase()}_vertical`}>
             <span className="vertical-photo" aria-hidden="true" />
             <span className="vertical-status">{vertical.status}</span>
             <h3>{vertical.title}</h3>
@@ -44,7 +44,7 @@ export default function Home() {
 
       <section className="academy-teaser">
         <div><p className="eyebrow">GUARANÍ ACADEMY</p><h2>Aprender también<br /><em>es entrenar.</em></h2></div>
-        <div><p>Una sección dedicada a fundamentos, criterio y educación para el rendimiento. La estamos preparando.</p><Link className="text-link" href="/academy">Academy, próximamente <span aria-hidden="true">↗</span></Link></div>
+        <div><p>Una sección dedicada a fundamentos, criterio y educación para el rendimiento. La estamos preparando.</p><Link className="text-link" href="/academy" data-commerce-event="cta_click" data-analytics-cta="home_academy_teaser">Academy, próximamente <span aria-hidden="true">↗</span></Link></div>
       </section>
 
       <section className="expansion-band">
