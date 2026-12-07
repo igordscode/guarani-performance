@@ -16,8 +16,8 @@ export default function Home() {
           <h1>Tu potencial.<br /><em>En evolución.</em></h1>
           <p className="home-lede">Entrenamiento con propósito, ciencia y rendimiento para acompañar lo que querés hacer.</p>
           <div className="hero-actions">
-            <Link className="button button-gold" href="/padel" data-commerce-event="cta_click" data-analytics-cta="home_padel_hero">Descubrí Guaraní Padel <span aria-hidden="true">↗</span></Link>
-            <a className="text-link" href="#verticales">Conocé las verticales <span aria-hidden="true">↓</span></a>
+            <Link className="button button-gold" href="/padel" data-commerce-event="cta_click" data-analytics-cta="home_padel_hero">Descubrí Guaraní Padel</Link>
+            <a className="text-link" href="#verticales">Conocé las verticales</a>
           </div>
           <div className="home-signature"><span>ENTRENAMIENTO</span><span>CIENCIA</span><span>RENDIMIENTO</span></div>
         </div>
@@ -52,7 +52,7 @@ export default function Home() {
         <div><p className="eyebrow">EL SISTEMA</p><h2>Menos improvisación.<br /><em>Más intención.</em></h2></div>
         <div className="method-steps"><p><span>01</span> Elegí un camino que se acerque a tu objetivo.</p><p><span>02</span> Seguí una estructura clara y registrá tu proceso.</p><p><span>03</span> Ajustá el recorrido según tu contexto y el acompañamiento elegido.</p></div>
       </section>
-      <section className="closing-cta"><p className="eyebrow">GUARANÍ PADEL</p><h2>El partido empieza<br /><em>entre partidos.</em></h2><Link className="button button-light" href="/padel">Conocé la propuesta <span aria-hidden="true">↗</span></Link></section>
+      <section className="closing-cta"><p className="eyebrow">GUARANÍ PADEL</p><h2>El partido empieza<br /><em>entre partidos.</em></h2><Link className="button button-light" href="/padel">Conocé la propuesta</Link></section>
     </main>
   );
 }

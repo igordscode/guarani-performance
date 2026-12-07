@@ -8,12 +8,13 @@ const gtmId=process.env.NEXT_PUBLIC_GTM_ID;
 const analyticsEnabled=process.env.NEXT_PUBLIC_ANALYTICS_ENABLED==='true'&&!!gtmId&&/^GTM-[A-Z0-9]+$/.test(gtmId);
 type EventName='page_view'|'landing_view'|'product_view'|'offer_select'|'recommendation_complete'|'checkout_click'|'whatsapp_click'|'cta_click';
 type Context={product?:string;category?:string;page_path?:string;cta?:string};
-const productRequired=new Set<EventName>(['product_view','offer_select','recommendation_complete','checkout_click','whatsapp_click']);
+const productRequired=new Set<EventName>(['product_view','offer_select','recommendation_complete','checkout_click']);
 export function trackCommerce(event:EventName,context:Context={}){
  if(typeof window==='undefined')return;
  const product=context.product&&slugs.has(context.product)?context.product:undefined;
  const category=context.category&&categories.has(context.category)?context.category:undefined;
  if(productRequired.has(event)&&!product)return;
+ if(event==='whatsapp_click'&&!product&&!category)return;
  if(event==='landing_view'&&!category)return;
  const allowedCtas=new Set(['home_padel_hero','home_gym_vertical','home_combat_vertical','home_academy_teaser','padel_plans_hero','padel_recommendation']);
  const cta=context.cta&&allowedCtas.has(context.cta)?context.cta:undefined;
@@ -48,8 +49,10 @@ export default function CommerceTelemetry(){
    if(!link)return;
    const name=link.getAttribute('data-commerce-event');
    const product=link.getAttribute('data-product')||undefined;
+   const category=link.getAttribute('data-category')||undefined;
    const cta=link.getAttribute('data-analytics-cta')||undefined;
-   if(name==='offer_select'||name==='checkout_click'||name==='whatsapp_click')trackCommerce(name,{product});
+   if(name==='offer_select'||name==='checkout_click')trackCommerce(name,{product});
+   if(name==='whatsapp_click')trackCommerce(name,{product,category});
    if(name==='cta_click')trackCommerce(name,{cta});
   };
   document.addEventListener('click',click);

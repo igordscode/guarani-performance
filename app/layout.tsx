@@ -33,7 +33,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link href="/combat">Combat</Link>
             <Link href="/academy">Academy</Link>
           </nav>
-          <Link className="header-cta" href="/padel#planes">Explorar <span aria-hidden="true">↗</span></Link>
+          <Link className="header-cta" href="/padel#planes">Explorar</Link>
         </header>
         <div id="contenido" tabIndex={-1}>{children}</div>
         <footer className="site-footer">

@@ -10,7 +10,7 @@
 
 - Home multivertical y navegación compartida con la marca oficial.
 - Landing `/padel` con narrativa, ciclo previsto, materiales, comparación de tres planes, FAQ y orientador comercial.
-- Precios mostrados como prueba futura; pagos, WhatsApp y captura de datos permanecen desactivados.
+- Precios mostrados como prueba futura; pagos online y captura automatizada de datos siguen desactivados. Los enlaces de WhatsApp preparan una consulta de contacto y requieren que la persona revise y envíe el mensaje.
 - Integrados el wordmark horizontal y la fotografía Padel proporcionados en la carpeta de identidad, optimizados para web.
 - Gym y Academy siguen accesibles como verticales en desarrollo; Football y Combat no se presentan como disponibles.
 

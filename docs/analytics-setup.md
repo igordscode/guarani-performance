@@ -40,4 +40,4 @@ Para el perfil de Instagram, llevar a la persona directamente a Padel; no añadi
 
 Si luego hay varios destinos reales (Padel, Gym, Academy, WhatsApp y contenido), una página propia `/enlaces` puede servir como hub de marca. Debe mantener Padel como acción principal y sus propios eventos para medir si aporta clics útiles. No replicar el checkout allí.
 
-`gpl_recommendation_complete` mide que se terminó la orientación, no que se compró el programa. Actualmente no existe checkout, formulario de interés ni envío a WhatsApp; las métricas de negocio permanecen en cero hasta que esas acciones reales se implementen.
+`gpl_recommendation_complete` mide que se terminó la orientación, no que se compró el programa. Los clics en WhatsApp se registran como intención de contacto con el producto o vertical; el sitio abre un mensaje prellenado, pero no lo envía, no guarda contactos y no confirma ventas. El checkout y los cobros online siguen desactivados.

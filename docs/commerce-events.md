@@ -3,10 +3,10 @@
 Status: implementation in review. No payments enabled.
 
 ## Implemented browser events
-CustomEvent guarani:commerce, detail schemaVersion=1, event, optional allowlisted product and category. Route views: landing_view (padel, gym, academy), product_view. Link intent: offer_select, checkout_click, whatsapp_click. Selector: recommendation_complete. No raw questionnaire answers, contact details, health information, query strings, storage or outbound transport. These events are not aggregated analytics and cannot establish unique visitors or purchases. Modifier clicks and context-menu navigation are not fully covered.
+CustomEvent guarani:commerce, detail schemaVersion=1, event, optional allowlisted product and category. Route views: landing_view (padel, gym, combat, academy), product_view. Link intent: offer_select, checkout_click, whatsapp_click. Selector: recommendation_complete. WhatsApp clicks identify only the selected product or vertical; no message text, contact details, questionnaire answers, health information, query strings, storage or outbound transport are included. These events are not aggregated analytics and cannot establish unique visitors or purchases. Modifier clicks and context-menu navigation are not fully covered.
 
 ## Future integration gates
-Choose consent/attribution policy and provider before adding persistence, UTM handling or advertising SDK. Capture only approved attribution fields, never health or assessment information. Store commerce data separately from athlete data. Approved checkout destination and price are required for online purchases; approved phone for WhatsApp. No simulated sales.
+Choose consent/attribution policy and provider before adding persistence, UTM handling or advertising SDK. Capture only approved attribution fields, never health or assessment information. Store commerce data separately from athlete data. Approved checkout destination and price are required for online purchases. The approved WhatsApp contact currently opens a prefilled message for a person to review and send; no automated list, follow-up or purchase confirmation is represented.
 
 ## Proposed server contract (not implemented)
 Purchase: internal ID, offer/product ID, amount in integer PYG, currency, payment provider, unique provider reference, status pending/confirmed/refunded/cancelled/disputed. Entitlement: purchase ID, athlete ID, product ID, status inactive/active/revoked, start/end dates as applicable.

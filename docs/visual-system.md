@@ -43,7 +43,7 @@ La composición utiliza márgenes amplios, títulos editoriales, líneas de nave
 
 ## Límites de publicación
 
-Los precios se muestran como valores aprobados para una prueba futura, no como evidencia de demanda. No hay checkout ni enlace de WhatsApp activo. El paquete de entrenamiento, las credenciales y la lista de interés están en revisión; el sitio comunica estos estados y no ofrece materiales pagos.
+Los precios se muestran como valores aprobados para una prueba futura, no como evidencia de demanda. No hay checkout. Los CTA de WhatsApp abren mensajes prellenados para consultar por un plan o expresar interés en el lanzamiento; el sitio no conserva los datos ni agrega automáticamente a una lista. El paquete de entrenamiento y las credenciales siguen en revisión; no se ofrecen materiales pagos.
 
 ## Refinamiento de verticales
 

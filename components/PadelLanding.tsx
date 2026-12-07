@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import ProgramSelector from './ProgramSelector';
+import { programWhatsAppLink, verticalInterestLink } from '../lib/whatsapp';
 
 const phases = [
   { week: '01', title: 'Adaptación', note: 'Conocé la estructura y prepará el ritmo.' },
@@ -63,7 +64,7 @@ export default function PadelLanding() {
           <h1>El partido<br />empieza <em>entre</em><br /><em>partidos.</em></h1>
           <p className="padel-hero-lede">Prepará tu físico entre partidos, con una estructura de cuatro semanas que complementa tu rutina de pádel.</p>
           <div className="hero-actions">
-            <a className="button button-gold" href="#planes" data-commerce-event="cta_click" data-analytics-cta="padel_plans_hero">Conocé los programas <span aria-hidden="true">↓</span></a>
+            <a className="button button-gold" href="#planes" data-commerce-event="cta_click" data-analytics-cta="padel_plans_hero">Conocé los programas</a>
             <a className="text-link" href="#metodo">Cómo funciona</a>
           </div>
           <p className="hero-small-note">PARA JUGADORES RECREATIVOS ADULTOS <span>·</span> CONTENIDO EN REVISIÓN</p>
@@ -88,7 +89,7 @@ export default function PadelLanding() {
         <div className="section-kicker"><span>01</span><span>EL ESPACIO ENTRE PARTIDOS</span></div>
         <div className="intro-grid">
           <h2>Jugás al pádel.<br /><em>¿Y cómo entrenás<br />entre partidos?</em></h2>
-          <div className="intro-copy"><p>La cancha es una parte de tu juego. La preparación física puede ayudarte a ordenar lo que hacés entre una partida y la siguiente, en conexión con tu rutina, tus tiempos y el nivel de apoyo que elegís.</p><p>Guaraní Padel propone un ciclo de entrenamiento estructurado para complementar tu práctica. Sin promesas de resultados: una dirección más clara para tu proceso.</p><a className="inline-arrow" href="#recorrido">Conocé el recorrido <span aria-hidden="true">↘</span></a></div>
+          <div className="intro-copy"><p>La cancha es una parte de tu juego. La preparación física puede ayudarte a ordenar lo que hacés entre una partida y la siguiente, en conexión con tu rutina, tus tiempos y el nivel de apoyo que elegís.</p><p>Guaraní Padel propone un ciclo de entrenamiento estructurado para complementar tu práctica. Sin promesas de resultados: una dirección más clara para tu proceso.</p><a className="inline-arrow" href="#recorrido">Conocé el recorrido</a></div>
         </div>
       </section>
 
@@ -133,11 +134,14 @@ export default function PadelLanding() {
               <p className="offer-price"><strong>{offer.price}</strong><span>{offer.period}</span></p>
               <ul>{offer.items.map((item) => <li key={item}>{item}</li>)}</ul>
               <p className="offer-note">{offer.note}</p>
-              <Link className={offer.featured ? 'button button-gold' : 'button button-outline'} href={`/programas/${offer.slug}`} data-commerce-event="offer_select" data-product={offer.slug}>Ver formato <span aria-hidden="true">↗</span></Link>
+              <div className="offer-actions">
+                <Link className={offer.featured ? 'button button-gold' : 'button button-outline'} href={`/programas/${offer.slug}`} data-commerce-event="offer_select" data-product={offer.slug}>Ver formato</Link>
+                <a className="button button-whatsapp" href={programWhatsAppLink(offer.name, `${offer.price} ${offer.period}`)} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-product={offer.slug}>Comprar por WhatsApp</a>
+              </div>
             </article>
           ))}
         </div>
-        <p className="offer-caption">Gs. = guaraníes paraguayos. Los precios pueden revisarse antes de iniciar la prueba comercial. No hay cobros activos.</p>
+        <p className="offer-caption">Gs. = guaraníes paraguayos. El botón abre WhatsApp con el plan elegido para consultar los próximos pasos. Los precios pueden revisarse y todavía no hay cobros activos.</p>
       </section>
 
       <section className="selector-section">
@@ -156,8 +160,8 @@ export default function PadelLanding() {
 
       <section className="interest-section" id="interes">
         <p className="eyebrow">GUARANÍ PADEL / EN PREPARACIÓN</p><h2>Tu próximo nivel<br /><em>empieza fuera<br />de la cancha.</em></h2>
-        <p>Estamos completando la revisión profesional, técnica y operativa. La lista de interés todavía no está habilitada; por ahora no recopilamos tus datos ni recibimos pagos.</p>
-        <a className="button button-light" href="#planes">Volver a los programas <span aria-hidden="true">↑</span></a>
+        <p>Estamos completando la revisión profesional, técnica y operativa. Si querés recibir novedades o consultar cuándo se habilita, escribinos por WhatsApp. El sitio no guarda tus datos ni procesa pagos.</p>
+        <a className="button button-light" href={verticalInterestLink('Padel')} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-category="padel">Quiero recibir novedades</a>
         <span className="interest-signoff">TU POTENCIAL. EN EVOLUCIÓN.</span>
       </section>
     </main>

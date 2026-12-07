@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { trackCommerce } from './CommerceTelemetry';
 import { products, priceLabel } from '../lib/catalog';
+import { programWhatsAppLink } from '../lib/whatsapp';
 
 const questions = [
   { title: '¿Qué querés mejorar?', options: ['Preparación física para pádel', 'Fuerza y estabilidad', 'Organización del entrenamiento'] },
@@ -39,11 +40,11 @@ export default function ProgramSelector() {
             <div className="selector-answers" role="group" aria-labelledby="selector-title">
               {questions[step].options.map((option, index) => (
                 <button className="selector-answer" type="button" key={option} onClick={() => setAnswers((current) => [...current, index])}>
-                  <span>{option}</span><i aria-hidden="true">↗</i>
+                  <span>{option}</span>
                 </button>
               ))}
             </div>
-            <div className="selector-controls">{step > 0 ? <button type="button" className="selector-back" onClick={() => setAnswers((current) => current.slice(0, -1))}>← Volver</button> : <span>Te toma menos de un minuto.</span>}<span>Tu respuesta se procesa solo en esta página.</span></div>
+            <div className="selector-controls">{step > 0 ? <button type="button" className="selector-back" onClick={() => setAnswers((current) => current.slice(0, -1))}>Volver</button> : <span>Te toma menos de un minuto.</span>}<span>Tu respuesta se procesa solo en esta página.</span></div>
           </div>
         ) : (
           <div className="selector-result" aria-live="polite">
@@ -54,7 +55,7 @@ export default function ProgramSelector() {
             {needsReview && <p>Por tu experiencia o disponibilidad, conviene una revisión de elegibilidad antes de iniciar.</p>}
             {mismatch && <p>Esta opción supera la inversión que indicaste. No te recomendamos elegir automáticamente una modalidad menos adecuada.</p>}
             <p className="selector-caveat">Es una orientación comercial, no una prescripción ni evaluación física. La compra sigue deshabilitada.</p>
-            <div className="selector-result-actions"><Link className="button button-gold" href={`/programas/${product.slug}`} data-commerce-event="cta_click" data-analytics-cta="padel_recommendation">Ver formato <span aria-hidden="true">↗</span></Link><button type="button" className="selector-restart" onClick={() => setAnswers([])}>Empezar de nuevo</button></div>
+            <div className="selector-result-actions"><Link className="button button-outline" href={`/programas/${product.slug}`} data-commerce-event="cta_click" data-analytics-cta="padel_recommendation">Ver formato</Link><a className="button button-gold" href={programWhatsAppLink(product.name, priceLabel(product))} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-product={product.slug}>Comprar por WhatsApp</a><button type="button" className="selector-restart" onClick={() => setAnswers([])}>Empezar de nuevo</button></div>
           </div>
         )}
       </div>
