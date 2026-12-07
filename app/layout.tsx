@@ -28,6 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <nav className="site-nav" aria-label="Navegación principal">
             <Link href="/padel">Padel</Link>
             <Link href="/gym">Gym</Link>
+            <Link href="/combat">Combat</Link>
             <Link href="/academy">Academy</Link>
           </nav>
           <Link className="header-cta" href="/padel#planes">Explorar <span aria-hidden="true">↗</span></Link>

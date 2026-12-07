@@ -6,6 +6,7 @@ import { products, priceLabel } from '../../lib/catalog';
 const categories = {
   padel: ['Padel', 'Preparación física para la cancha.'],
   gym: ['Gym', 'Fuerza, técnica y progresión.'],
+  combat: ['Combat', 'Preparación física para deportes de combate.'],
   academy: ['Academy', 'Fundamentos del rendimiento.'],
 } as const;
 
@@ -17,6 +18,7 @@ export default async function Category({ params }: { params: Promise<{ category:
   if (category === 'padel') return <PadelLanding />;
 
   const [title, description] = categories[category as keyof typeof categories];
+  if (category === 'academy') return <main className="site-shell academy-page"><section><p className="eyebrow">GUARANÍ ACADEMY</p><h1>Aprender también<br/><em>es entrenar.</em></h1><p>Una sección dedicada a fundamentos, criterio y educación para el rendimiento.</p><span className="coming-soon">PRÓXIMAMENTE</span><Link className="button button-outline" href="/">Volver al inicio</Link></section></main>;
   return (
     <main className="site-shell category-page">
       <section className={`category-hero category-hero-${category}`}>
