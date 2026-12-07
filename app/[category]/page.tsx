@@ -1,0 +1,6 @@
+import {notFound} from 'next/navigation';
+import Link from 'next/link';
+import {products,priceLabel} from '../../lib/catalog';
+const categories={padel:['Padel','Prepará tu cuerpo para la cancha.'],gym:['Gym','Construí fuerza con un sistema.'],academy:['Academy','Entendé los fundamentos del rendimiento.']} as const;
+export function generateStaticParams(){return Object.keys(categories).map(category=>({category}))}
+export default async function Category({params}:{params:Promise<{category:string}>}){const {category}=await params;if(!Object.hasOwn(categories,category))notFound();const [title,description]=categories[category as keyof typeof categories];return <main><section className="hero"><p className="eyebrow">GUARANI / {title.toUpperCase()}</p><h1>{title}</h1><p>{description}</p></section><section className="section"><h2>Explorá los programas</h2><div className="grid">{products.filter(p=>p.category===category).map(p=><Link className="tile" key={p.slug} href={'/programas/'+p.slug}><span>EN PREPARACIÓN</span><h3>{p.name}</h3><p>{p.description}</p><strong>{priceLabel(p)}</strong><b>Conocer programa ↗</b></Link>)}</div></section></main>}
