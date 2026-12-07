@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ProgramSelector from './ProgramSelector';
 import { programWhatsAppLink, verticalInterestLink } from '../lib/whatsapp';
+import { damAssets } from '../lib/dam-assets';
 
 const phases = [
   { week: '01', title: 'Adaptación', note: 'Conocé la estructura y prepará el ritmo.' },
@@ -88,7 +89,7 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
           <p className="hero-small-note">{pt ? text!.audience : 'PARA JUGADORES RECREATIVOS ADULTOS · CONTENIDO EN REVISIÓN'}</p>
         </div>
         <div className="padel-hero-visual">
-          <Image src="/images/padel-focus.webp" alt="Jugador de pádel concentrado antes de entrar a la cancha" fill priority sizes="(max-width: 800px) 100vw, 54vw" />
+          <Image data-asset-id={damAssets.padel.hero.id} src={damAssets.padel.hero.src} alt={pt ? 'Jogador durante uma partida de pádel em uma quadra coberta' : 'Jugador durante un partido de pádel en una cancha cubierta'} fill priority sizes="(max-width: 800px) 100vw, 54vw" />
           <div className="visual-scrim" />
           <div className="visual-coordinates"><span>{pt ? 'PREPARAÇÃO FÍSICA' : 'PREPARACIÓN FÍSICA'}</span><span>{pt ? 'FORA DA QUADRA' : 'FUERA DE LA CANCHA'}</span></div>
           <div className="visual-stamp" aria-hidden="true"><span>GUARANÍ PADEL</span><span>PARAGUAY</span></div>
@@ -109,6 +110,16 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
           <h2>{pt ? text!.introTitle : <>Jugás al pádel.<br /><em>¿Y cómo entrenás<br />entre partidos?</em></>}</h2>
           <div className="intro-copy"><p>{pt ? text!.intro1 : 'La cancha es una parte de tu juego. La preparación física puede ayudarte a ordenar lo que hacés entre una partida y la siguiente, en conexión con tu rutina, tus tiempos y el nivel de apoyo que elegís.'}</p><p>{pt ? text!.intro2 : 'Guaraní Padel propone un ciclo de entrenamiento estructurado para complementar tu práctica. Sin promesas de resultados: una dirección más clara para tu proceso.'}</p><a className="inline-arrow" href="#recorrido">{pt ? text!.journey : 'Conocé el recorrido'}</a></div>
         </div>
+      </section>
+
+      <section className="padel-between-feature" aria-label={pt ? 'Preparação entre partidas' : 'Preparación entre partidos'}>
+        <div className="padel-between-copy">
+          <p className="eyebrow">{pt ? 'GUARANÍ PÁDEL / ENTRE AS PARTIDAS' : 'GUARANÍ PADEL / ENTRE PARTIDOS'}</p>
+          <h2>{pt ? <>ANTES DO<br /><em>PRÓXIMO PONTO.</em></> : <>Antes del<br /><em>próximo punto.</em></>}</h2>
+          <p>{pt ? 'A proposta acompanha o espaço entre partidas com referências para preparar e organizar sua rotina.' : 'La propuesta acompaña el espacio entre partidos con referencias para preparar y ordenar tu rutina.'}</p>
+          <span>{pt ? 'Imagem editorial. Não é um tutorial para colocar grip.' : 'Imagen editorial. No es un tutorial para colocar el grip.'}</span>
+        </div>
+        <figure className="padel-between-image"><Image data-asset-id={damAssets.padel.betweenMatches.id} src={damAssets.padel.betweenMatches.src} alt={pt ? 'Jogador ajustando o grip da raquete antes de entrar em quadra' : 'Jugador ajustando el grip de la pala antes de entrar en cancha'} fill sizes="(max-width: 760px) 100vw, 56vw" /><figcaption>{damAssets.padel.betweenMatches.id} / {pt ? 'PREPARAÇÃO' : 'PREPARACIÓN'}</figcaption></figure>
       </section>
 
         <section className="principles-band" aria-label={pt ? 'Pilares da preparação' : 'Pilares de preparación'}>

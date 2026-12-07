@@ -13,15 +13,40 @@
 - Las listas de entregables ya no usan el símbolo “+”, que podía sugerir que eran controles expandibles.
 - En Academy, el aviso educativo y de privacidad quedó en un bloque informativo al pie de la biblioteca de cursos.
 - Se retiró de la experiencia pública el texto personal sobre la verificación de credenciales. El programa sigue identificado como propuesta en preparación.
-- Se conservaron las fotografías de identidad que ya estaban en el proyecto; no se generaron imágenes nuevas en este refinamiento.
+- Se integraron derivados WebP ligeros de los originales de GPL-DAM v1.1. Las imágenes nuevas usan ubicaciones distintas por sección, conservando la fotografía original en Downloads.
 - Los pagos online y el almacenamiento automático de contactos siguen desactivados.
 
 ## Verificación realizada
 
 - `npm run typecheck`: correcto.
 - `npm run build`: correcto; 37 rutas estáticas.
-- Inspección visual local: Home, Combat, Academy y detalle de programa en desktop; Padel y detalle de programa en móvil a 390 px.
+- Inspección visual local: Home, Padel, Gym, Combat y Academy en desktop; Home, Padel, Gym, Combat y Academy en móvil a 390 px. Sin desbordamiento horizontal en las páginas revisadas.
 - `git diff --check`: correcto antes del commit.
+
+## Integración GPL-DAM v1.1 — 7 de diciembre de 2026
+
+La fuente de verdad sigue siendo el Asset Registry acumulativo en Notion, con sus 24 activos y metadatos. El mapa de uso en la aplicación está en `lib/dam-assets.ts`; cada foto renderizada expone también su `data-asset-id`. Los archivos WebP siguientes se derivaron de los originales locales de Downloads, sin alterar los originales.
+
+| Asset ID | Aplicación en el sitio | Estado / restricción aplicada |
+| --- | --- | --- |
+| GPL-DAM-013 | Home hero | Primary; ilustrativo, no representa cliente ni instrucción técnica |
+| GPL-DAM-022 | Tarjeta Padel en Home | Primary; imagen ilustrativa, no implica producto físico en venta |
+| GPL-DAM-019 | Tarjeta Gym en Home | Complementary; no se presentan como propias las instalaciones ni como válidos los pesos marcados |
+| GPL-DAM-021 | Tarjeta Combat en Home | Complementary; imagen de equipo editorial, no de una instalación propia |
+| GPL-DAM-003 | Tarjeta Academy en Home | Complementary; visual editorial de hábitos, sin prescripción nutricional |
+| GPL-DAM-012 | Hero de la página Padel | Complementary; acción secundaria ilustrativa |
+| GPL-DAM-023 | Sección “Entre partidos” en Padel | Primary; la imagen no se presenta como tutorial de grip |
+| GPL-DAM-014 | Hero de Gym | Primary; no valida técnica ni carga |
+| GPL-DAM-018 | Editorial de fuerza en Gym | Complementary; la numeración visible no se usa como carga recomendada |
+| GPL-DAM-024 | Editorial Upper Lower en Gym | Complementary; imagen ilustrativa, no demostración técnica validada |
+| GPL-DAM-017 | Hero de Combat | Primary; no se infiere que el espacio fotografiado pertenezca a Guaraní |
+| GPL-DAM-020 | Preparación en Combat | Primary; escena editorial, no tutorial de vendaje o golpe |
+| GPL-DAM-001 | Hero de Academy | Primary; movilidad ilustrativa, no instrucción técnica |
+| GPL-DAM-002 | Curso de nutrición de Academy | Primary; contenido educativo general, no plan alimentario |
+| GPL-DAM-004 | Curso de suplementación de Academy | Primary; la escena no acredita producto, dosis ni evidencia científica |
+| GPL-DAM-015 | Curso de preparación y recuperación de Academy | Complementary; escena editorial, no instrucción de foam roller |
+
+No se integraron activos `Needs Refinement` ni se reutilizó la galería como imagen de producción. Las 16 derivaciones WebP pesan 1.389.366 bytes en conjunto; sus originales locales correspondientes suman 23.800.714 bytes, una reducción de alrededor del 94% para estos recursos visuales. Se conservaron las dimensiones originales hasta 2.048 px de ancho. Typecheck y build de Next.js correctos; el build estático generó las 37 rutas del sitio.
 
 ## Alcance y límites
 

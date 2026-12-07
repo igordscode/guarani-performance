@@ -1,12 +1,14 @@
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
+import { damAssets } from '../lib/dam-assets';
 
 export default function HomeLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 'pt-BR' }) {
   const pt = locale === 'pt-BR';
   const verticals = [
-    { title: 'Padel', note: pt ? 'Preparação para o que acontece entre as partidas.' : 'Preparación para lo que pasa entre partidos.', href: `${pt ? '/pt-br' : ''}/padel`, className: 'vertical-padel', status: pt ? 'CONHECER' : 'CONOCER' },
-    { title: 'Gym', note: pt ? 'Força e progressão com direção clara.' : 'Fuerza y progresión con una dirección clara.', href: `${pt ? '/pt-br' : ''}/gym`, className: 'vertical-gym', status: pt ? 'EM DESENVOLVIMENTO' : 'EN DESARROLLO' },
-    { title: pt ? 'Combate' : 'Combat', note: pt ? 'Preparação física para esportes de combate.' : 'Preparación física para deportes de combate.', href: `${pt ? '/pt-br' : ''}/combat`, className: 'vertical-combat', status: pt ? 'EM DESENVOLVIMENTO' : 'EN DESARROLLO' },
-    { title: pt ? 'Academia' : 'Academy', note: pt ? 'Fundamentos para decidir melhor dentro e fora do treino.' : 'Fundamentos para decidir mejor dentro y fuera del entrenamiento.', href: `${pt ? '/pt-br' : ''}/academy`, className: 'vertical-academy', status: pt ? 'EM BREVE' : 'PRÓXIMAMENTE' },
+    { title: 'Padel', note: pt ? 'Preparação para o que acontece entre as partidas.' : 'Preparación para lo que pasa entre partidos.', href: `${pt ? '/pt-br' : ''}/padel`, className: 'vertical-padel', status: pt ? 'CONHECER' : 'CONOCER', asset: damAssets.home.padel },
+    { title: 'Gym', note: pt ? 'Força e progressão com direção clara.' : 'Fuerza y progresión con una dirección clara.', href: `${pt ? '/pt-br' : ''}/gym`, className: 'vertical-gym', status: pt ? 'EM DESENVOLVIMENTO' : 'EN DESARROLLO', asset: damAssets.home.gym },
+    { title: pt ? 'Combate' : 'Combat', note: pt ? 'Preparação física para esportes de combate.' : 'Preparación física para deportes de combate.', href: `${pt ? '/pt-br' : ''}/combat`, className: 'vertical-combat', status: pt ? 'EM DESENVOLVIMENTO' : 'EN DESARROLLO', asset: damAssets.home.combat },
+    { title: pt ? 'Academia' : 'Academy', note: pt ? 'Fundamentos para decidir melhor dentro e fora do treino.' : 'Fundamentos para decidir mejor dentro y fuera del entrenamiento.', href: `${pt ? '/pt-br' : ''}/academy`, className: 'vertical-academy', status: pt ? 'EM BREVE' : 'PRÓXIMAMENTE', asset: damAssets.home.academy },
   ];
   return (
     <main className="site-shell home-page">
@@ -21,7 +23,7 @@ export default function HomeLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | '
           </div>
           <div className="home-signature"><span>ENTRENAMIENTO</span><span>CIENCIA</span><span>RENDIMIENTO</span></div>
         </div>
-        <div className="home-hero-image" role="img" aria-label="Jugador de pádel concentrado antes de entrar en la cancha">
+        <div className="home-hero-image" role="img" aria-label={pt ? 'Jogador em ação numa quadra de pádel coberta' : 'Jugador en acción en una cancha de pádel cubierta'} data-asset-id={damAssets.home.hero.id} style={{ '--home-image': `url('${damAssets.home.hero.src}')` } as CSSProperties}>
           <div className="image-caption"><span>GUARANÍ PADEL</span><span>{pt ? 'FORA DA QUADRA' : 'FUERA DE LA CANCHA'}</span></div>
         </div>
       </section>
@@ -34,7 +36,7 @@ export default function HomeLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | '
       <section className="vertical-grid" aria-label={pt ? 'Modalidades da Guaraní Performance Lab' : 'Verticales de Guaraní Performance Lab'}>
         {verticals.map((vertical) => (
           <Link className={`vertical-card ${vertical.className}`} href={vertical.href} key={vertical.title} data-commerce-event="cta_click" data-analytics-cta={`home_${vertical.title.toLowerCase()}_vertical`}>
-            <span className="vertical-photo" aria-hidden="true" />
+            <span className="vertical-photo" aria-hidden="true" data-asset-id={vertical.asset.id} style={{ '--vertical-image': `url('${vertical.asset.src}')` } as CSSProperties} />
             <span className="vertical-status">{vertical.status}</span>
             <h3>{vertical.title}</h3>
             <p>{vertical.note}</p>
