@@ -4,6 +4,7 @@ const verticals = [
   { title: 'Padel', note: 'Preparación para lo que pasa entre partidos.', href: '/padel', className: 'vertical-padel', status: 'CONOCER' },
   { title: 'Gym', note: 'Fuerza y progresión con una dirección clara.', href: '/gym', className: 'vertical-gym', status: 'EN DESARROLLO' },
   { title: 'Combat', note: 'Preparación física para deportes de combate.', href: '/combat', className: 'vertical-combat', status: 'EN DESARROLLO' },
+  { title: 'Academy', note: 'Fundamentos para decidir mejor dentro y fuera del entrenamiento.', href: '/academy', className: 'vertical-academy', status: 'PRÓXIMAMENTE' },
 ];
 
 export default function Home() {
@@ -11,19 +12,18 @@ export default function Home() {
     <main className="site-shell home-page">
       <section className="home-hero">
         <div className="home-hero-copy">
-          <p className="eyebrow"><span className="eyebrow-mark" /> THE ART OF PERFORMANCE</p>
+          <p className="eyebrow">THE ART OF PERFORMANCE</p>
           <h1>Tu potencial.<br /><em>En evolución.</em></h1>
           <p className="home-lede">Entrenamiento con propósito, ciencia y rendimiento para acompañar lo que querés hacer.</p>
           <div className="hero-actions">
             <Link className="button button-gold" href="/padel" data-commerce-event="cta_click" data-analytics-cta="home_padel_hero">Descubrí Guaraní Padel <span aria-hidden="true">↗</span></Link>
             <a className="text-link" href="#verticales">Conocé las verticales <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="home-signature"><span>ENTRENAMIENTO</span> <span>CIENCIA</span> <span>RENDIMIENTO</span></div>
+          <div className="home-signature"><span>ENTRENAMIENTO</span><span>CIENCIA</span><span>RENDIMIENTO</span></div>
         </div>
         <div className="home-hero-image" role="img" aria-label="Jugador de pádel concentrado antes de entrar en la cancha">
-          <div className="image-caption"><span>PREPARACIÓN</span><span>FUERA DE LA CANCHA</span></div>
+          <div className="image-caption"><span>GUARANÍ PADEL</span><span>FUERA DE LA CANCHA</span></div>
         </div>
-        <div className="home-index" aria-hidden="true">GPL / 001</div>
       </section>
 
       <section className="brand-statement" id="verticales">
@@ -42,15 +42,10 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="academy-teaser">
-        <div><p className="eyebrow">GUARANÍ ACADEMY</p><h2>Aprender también<br /><em>es entrenar.</em></h2></div>
-        <div><p>Una sección dedicada a fundamentos, criterio y educación para el rendimiento. La estamos preparando.</p><Link className="text-link" href="/academy" data-commerce-event="cta_click" data-analytics-cta="home_academy_teaser">Academy, próximamente <span aria-hidden="true">↗</span></Link></div>
-      </section>
-
       <section className="expansion-band">
         <span className="eyebrow">EN DESARROLLO</span>
-        <p>Football  Combat</p>
-        <span>Las próximas verticales de Guaraní.</span>
+        <p>Football</p>
+        <span>Una próxima vertical de Guaraní.</span>
       </section>
 
       <section className="home-method">

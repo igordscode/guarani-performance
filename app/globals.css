@@ -136,3 +136,25 @@ html{scroll-padding-top:100px;scroll-behavior:smooth}body{background:var(--carbo
 .category-hero-combat{background:linear-gradient(90deg,#080b08ed 0%,#080b0866 75%),url('/images/combat-athlete.webp') center 36%/cover}
 .category-hero-academy{background:#111711}
 @media(max-width:640px){.cycle-step{min-height:0;padding:0 0 24px}.cycle-step h3{margin-top:10px}.cycle-rail{gap:20px}.category-hero-gym{background-position:55% 35%}.category-hero-combat{background-position:50% 36%}}
+
+/* Vertical cards: photography leads, with no abstract badge geometry. */
+.eyebrow-mark{display:none!important}
+.home-signature{gap:18px}
+.home-signature span+span:before{content:none!important}
+.vertical-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border:0}
+.vertical-card{min-height:clamp(340px,34vw,500px);padding:30px;background:#101510}
+.vertical-card:before{z-index:1;background:linear-gradient(0deg,#080b08f0 0%,#080b0880 36%,#080b0820 100%)}
+.vertical-photo{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;transition:transform .55s ease}
+.vertical-padel .vertical-photo{background-image:url('/images/padel-focus.webp');background-position:55% 36%}
+.vertical-gym .vertical-photo{background-image:url('/images/gym-athlete.webp');background-position:center 28%}
+.vertical-combat .vertical-photo{background-image:url('/images/combat-athlete.webp');background-position:center 35%}
+.vertical-academy .vertical-photo{background-image:url('/images/academy-cover.webp');background-position:center 35%}
+.vertical-card:hover .vertical-photo{transform:scale(1.035)}
+.vertical-card .vertical-status{top:26px;right:28px;bottom:auto;left:auto;z-index:2;padding:7px 9px;background:#080b08a8;color:var(--gold);font-size:9px;letter-spacing:.13em}
+.vertical-card h3,.vertical-card p{position:relative;z-index:2}
+.vertical-card h3{margin:0 0 7px;font-size:clamp(42px,5vw,66px)}
+.vertical-card p{margin:0;max-width:36ch}
+.home-hero h1{font-size:clamp(56px,7.5vw,116px)}
+.vertical-number,.vertical-orbit,.closing-cta:after,.interest-section:after,.cycle-rail:before,.cycle-node{display:none!important}
+.image-caption{letter-spacing:.18em}
+@media(max-width:640px){.vertical-grid{grid-template-columns:1fr;gap:10px}.vertical-card{min-height:360px;padding:22px}.vertical-card .vertical-status{top:20px;right:18px}.vertical-card h3{font-size:46px}.home-signature{gap:10px;flex-wrap:wrap}.home-hero h1{font-size:clamp(52px,13vw,72px)}}
