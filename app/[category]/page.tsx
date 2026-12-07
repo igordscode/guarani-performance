@@ -1,8 +1,35 @@
-import {notFound} from 'next/navigation';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import ProgramSelector from '../../components/ProgramSelector';
-import {products,priceLabel} from '../../lib/catalog';
-const artwork:Record<string,string>={'padel-program':'padel-hero','padel-personalized':'padel-personalized','padel-coaching':'padel-coaching','full-body':'gym-full-body','upper-lower':'gym-upper-lower'};
-const categories={padel:['Padel','Prepará tu cuerpo para la cancha.'],gym:['Gym','Construí fuerza con un sistema.'],academy:['Academy','Entendé los fundamentos del rendimiento.']} as const;
-export function generateStaticParams(){return Object.keys(categories).map(category=>({category}))}
-export default async function Category({params}:{params:Promise<{category:string}>}){const {category}=await params;if(!Object.hasOwn(categories,category))notFound();const [title,description]=categories[category as keyof typeof categories];return <main className="editorial-home"><section className={"hero category-hero category-"+category}><p className="eyebrow">GUARANI / {title.toUpperCase()}</p><h1>{category==="padel"?"Tu próximo nivel empieza fuera de la cancha.":title}</h1><p>{description}</p><a className="cta" href={category==="padel"?"#selector":"#programas"}>Encontrá tu programa</a></section>{category==="padel"&&<><section className="section"><p className="eyebrow">01 / ENTRENÁ CON INTENCIÓN</p><h2>Jugar más no siempre significa entrenar mejor.</h2><p>Organizá tu preparación física alrededor de tus partidos, tu experiencia y tu disponibilidad. No se trata de sumar sesiones sin sentido, sino de construir una rutina sostenible.</p><div className="grid">{["Fuerza y estabilidad","Movimiento y desaceleración","Recuperación y consistencia"].map(t=><article className="tile" key={t}><h3>{t}</h3></article>)}</div></section><section className="section comparison"><p className="eyebrow">02 / EL RECORRIDO</p><h2>Cuatro semanas con estructura.</h2><div className="grid">{["Adaptación","Construcción","Progresión","Consolidación"].map((t,i)=><article className="tile" key={t}><span>SEMANA 0{i+1}</span><h3>{t}</h3></article>)}</div><p>El programa autónomo contempla 12 sesiones. La progresión depende de la técnica, la recuperación y la tolerancia individual.</p></section></>}{category==="padel"&&<ProgramSelector/>}<section className="section" id="programas"><h2>Explorá los programas</h2><div className="grid">{products.filter(p=>p.category===category).map(p=><Link className="tile" key={p.slug} data-commerce-event="offer_select" data-product={p.slug} href={'/programas/'+p.slug}>{artwork[p.slug]&&<div className="offer-photo" style={{backgroundImage:"url(/images/"+artwork[p.slug]+".webp)"}} aria-hidden="true"/>}<span>EN PREPARACIÓN</span><h3>{p.name}</h3><p>{p.description}</p><strong>{priceLabel(p)}</strong><b>Conocer programa ↗</b></Link>)}</div></section>{category==='padel'&&<section className="section comparison"><p className="eyebrow">02 / TU NIVEL DE ACOMPAÑAMIENTO</p><h2>Elegí cómo entrenar.</h2><div className="compare-scroll"><table><thead><tr><th>Modalidad</th><th>Program</th><th>Personalized</th><th>Coaching</th></tr></thead><tbody>{[['Inversión','Gs. 97.000','Gs. 197.000','Gs. 350.000 / mes'],['Formato','4 semanas','4 semanas','Mensual'],['Planificación','Estructurada','Individual','Individual con ajustes'],['Seguimiento','Autónomo','Evaluación inicial y final','Semanal']].map(row=><tr key={row[0]}>{row.map((v,i)=>i===0?<th scope="row" key={i}>{v}</th>:<td key={i}>{v}</td>)}</tr>)}</tbody></table></div><p>Programas en preparación. La compra estará disponible después de la revisión correspondiente.</p></section>}{category==="padel"&&<section className="section"><p className="eyebrow">04 / ANTES DE EMPEZAR</p><h2>Preguntas frecuentes</h2>{[["¿Necesito experiencia?","El programa autónomo está dirigido a adultos con experiencia básica de entrenamiento."],["¿Puedo combinarlo con partidos?","La planificación contempla el calendario deportivo y debe ajustarse según la recuperación."],["¿Puedo comprar ahora?","Todavía no. La disponibilidad depende de la revisión del producto y la habilitación del canal de compra."],["¿Es un tratamiento de lesiones?","No. Ante dolor o lesión, consultá a un profesional de salud."]].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}<a className="cta" href="#programas">Elegir mi programa</a></section>}</main>}
+import PadelLanding from '../../components/PadelLanding';
+import { products, priceLabel } from '../../lib/catalog';
+
+const categories = {
+  padel: ['Padel', 'Preparación física para la cancha.'],
+  gym: ['Gym', 'Fuerza, técnica y progresión.'],
+  academy: ['Academy', 'Fundamentos del rendimiento.'],
+} as const;
+
+export function generateStaticParams() { return Object.keys(categories).map((category) => ({ category })); }
+
+export default async function Category({ params }: { params: Promise<{ category: string }> }) {
+  const { category } = await params;
+  if (!Object.hasOwn(categories, category)) notFound();
+  if (category === 'padel') return <PadelLanding />;
+
+  const [title, description] = categories[category as keyof typeof categories];
+  return (
+    <main className="site-shell category-page">
+      <section className={`category-hero category-hero-${category}`}>
+        <p className="eyebrow"><span className="eyebrow-mark" /> GUARANÍ / {title.toUpperCase()}</p>
+        <h1>{title === 'Gym' ? <>Entrená con método.<br /><em>Progresá con intención.</em></> : <>Aprendé para<br /><em>rendir mejor.</em></>}</h1>
+        <p>{description} Esta vertical forma parte de un sistema de entrenamiento y educación en desarrollo.</p>
+        <Link className="button button-gold" href="#programas">Explorá esta vertical <span aria-hidden="true">↓</span></Link>
+      </section>
+      <section className="category-intro section-frame">
+        <div className="section-kicker"><span>01</span><span>GUARANÍ PERFORMANCE LAB</span></div>
+        <div className="intro-grid"><h2>Una dirección<br /><em>para cada objetivo.</em></h2><p>Entrenamiento. Ciencia. Rendimiento. Los programas se están desarrollando con alcances y condiciones propios para cada vertical; la disponibilidad se comunica de forma transparente.</p></div>
+      </section>
+      <section className="category-catalog section-frame" id="programas"><div className="section-kicker"><span>02</span><span>PROGRAMAS</span></div><div className="catalog-list">{products.filter((product) => product.category === category).map((product, index) => <Link className="catalog-row" href={`/programas/${product.slug}`} key={product.slug}><span>0{index + 1} / {title.toUpperCase()}</span><strong>{product.name}</strong><span>{product.description}</span><b>{priceLabel(product)} <i aria-hidden="true">↗</i></b></Link>)}</div><p className="status-note">Los programas de esta vertical todavía no están habilitados para compra.</p></section>
+    </main>
+  );
+}
