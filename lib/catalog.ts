@@ -8,4 +8,4 @@ export const products = [
 {slug:'supplements',category:'academy',name:'Supplementation Essentials',description:'Fundamentos, evidencia y seguridad.',price:null,monthly:false},
 {slug:'match-day',category:'academy',name:'Match Day Protocol',description:'Preparación y recuperación para el partido.',price:null,monthly:false}
 ] as const;
-export function priceLabel(p:typeof products[number]){return p.price===null?'Precio por definir':'Gs. '+p.price.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(p.monthly?' / mes':'')}
+export function priceLabel(p:typeof products[number],locale:'es-PY'|'pt-BR'='es-PY'){return p.price===null?(locale==='pt-BR'?'Preço a definir':'Precio por definir'):'Gs. '+p.price.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(p.monthly?(locale==='pt-BR'?' / mês':' / mes'):'')}

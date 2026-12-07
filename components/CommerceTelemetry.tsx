@@ -38,7 +38,7 @@ export default function CommerceTelemetry(){
  useEffect(()=>{
   if(last.current===pathname)return;last.current=pathname;
   trackCommerce('page_view',{page_path:pathname});
-  const parts=pathname.split('/').filter(Boolean);
+  const parts=pathname.replace(/^\/pt-br(?=\/|$)/,'').split('/').filter(Boolean);
   if(parts.length===1&&categories.has(parts[0]))trackCommerce('landing_view',{category:parts[0]});
   if(parts.length===2&&parts[0]==='programas'&&slugs.has(parts[1]))trackCommerce('product_view',{product:parts[1]});
  },[pathname]);

@@ -1,20 +1,14 @@
-import {notFound} from 'next/navigation';
-import Link from 'next/link';
-import type {Metadata} from 'next';
-import {products,priceLabel} from '../../../lib/catalog';
-import {commerce} from '../../../lib/commerce';
-import {programWhatsAppLink} from '../../../lib/whatsapp';
-import {isOnboardingSlug} from '../../../lib/onboarding';
-const details:Record<string,{audience:string;format:string;topics:string[]}> = {
-'padel-program':{audience:'Jugadores recreativos adultos con experiencia básica de entrenamiento.',format:'4 semanas · 12 sesiones',topics:['Calendario de entrenamiento','Fuerza y estabilidad','Desplazamiento lateral y desaceleración','Registro de sesiones y recuperación']},
-'padel-personalized':{audience:'Jugadores que necesitan adaptar su entrenamiento a su contexto.',format:'4 semanas · evaluación inicial y final',topics:['Evaluación inicial','Planificación individual','Adaptación al calendario de partidos','Revisión final']},
-'padel-coaching':{audience:'Jugadores que buscan acompañamiento continuo.',format:'Acompañamiento mensual',topics:['Evaluación inicial','Planificación individual','Seguimiento semanal','Ajustes según evolución']},
-'full-body':{audience:'Adultos que buscan organizar su entrenamiento de fuerza.',format:'4 semanas · 12 sesiones',topics:['Entrenamiento de cuerpo completo','Técnica y progresión','Calendario de sesiones','Registro de entrenamiento']},
-'upper-lower':{audience:'Adultos con experiencia básica que pueden entrenar cuatro días por semana.',format:'4 semanas · 16 sesiones',topics:['División tren superior e inferior','Progresión de cargas','Organización semanal','Registro de entrenamiento']},
-'nutrition':{audience:'Personas interesadas en los fundamentos de nutrición deportiva.',format:'Guía educativa en preparación',topics:['Energía y macronutrientes','Alimentación alrededor del entrenamiento','Hidratación','Límites de la orientación general']},
-'supplements':{audience:'Personas que quieren comprender la evidencia sobre suplementación.',format:'Guía educativa en preparación',topics:['Evidencia y calidad','Riesgos e interacciones','Lectura crítica de afirmaciones','Cuándo consultar a un profesional']},
-'match-day':{audience:'Jugadores recreativos que quieren organizar su día de partido.',format:'Guía educativa en preparación',topics:['Preparación previa','Calentamiento','Hidratación','Recuperación']}
-};
-export function generateStaticParams(){return products.map(p=>({slug:p.slug}))}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const p=products.find(p=>p.slug===slug);return p?{title:p.name+' | Guarani Performance Lab',description:p.description}:{title:'Programa no encontrado'}}
-export default async function Program({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=products.find(p=>p.slug===slug);if(!p)notFound();const d=details[p.slug];const offer=commerce(p.slug);const categoryName=p.category==='gym'?'Gym':p.category==='academy'?'Academy':'Padel';const contactUrl=programWhatsAppLink(p.name,priceLabel(p),categoryName);return <main><section className="hero product-hero"><p className="eyebrow">{p.category.toUpperCase()} / PROGRAMA</p><h1>{p.name}</h1><p>{p.description}</p><span className="format">{d.format}</span></section><section className="section product-layout"><article><p className="eyebrow">01 / EL PROGRAMA</p><h2>Entrenamiento con intención.</h2><p>{d.audience}</p><h3>Contenido previsto</h3><ul className="feature-list">{d.topics.map(t=><li key={t}>{t}</li>)}</ul><p>El contenido está sujeto a revisión antes de su publicación. Los materiales educativos no sustituyen una evaluación profesional ni una prescripción individual.</p></article><aside className="purchase-panel"><p className="eyebrow">DISPONIBILIDAD</p><h3>{priceLabel(p)}</h3><p>{d.format}</p>{offer.checkout&&<a className="cta" data-commerce-event="checkout_click" data-product={p.slug} href={offer.checkout}>Comprar online</a>}<a className="button button-gold" data-commerce-event="whatsapp_click" data-product={p.slug} href={contactUrl} target="_blank" rel="noreferrer">Consultar por WhatsApp</a>{!offer.available&&<p>En preparación. El enlace abre una consulta de disponibilidad; la compra y el cobro online todavía no están habilitados.</p>}{isOnboardingSlug(p.slug)&&<p><Link href={'/experiencia/'+p.slug}>Ver cómo funciona la experiencia</Link></p>}<Link href={'/'+p.category}>Explorar otros programas</Link></aside></section></main>}
+import type { Metadata } from 'next';
+import { products } from '../../../lib/catalog';
+import ProgramDetail from '../../../components/ProgramDetail';
+
+export function generateStaticParams() { return products.map(({ slug }) => ({ slug })); }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const product = products.find((item) => item.slug === slug);
+  return product ? { title: `${product.name} | Guaraní Performance Lab`, description: product.description } : { title: 'Programa no encontrado' };
+}
+export default async function Program({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return <ProgramDetail slug={slug} />;
+}

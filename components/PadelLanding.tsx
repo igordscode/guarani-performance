@@ -55,114 +55,126 @@ const faqs = [
   ['¿Sirve para tratar una lesión?', 'No es un tratamiento ni una evaluación clínica. Si tenés dolor, lesión o una restricción de salud, consultá a un profesional de salud antes de entrenar.'],
 ];
 
-export default function PadelLanding() {
+export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 'pt-BR' }) {
+  const pt = locale === 'pt-BR';
+  const text = pt ? {
+    eyebrow: 'TREINAMENTO DE PERFORMANCE EM PÁDEL', titleStart: 'O JOGO', titleMiddle: 'COMEÇA', titleEnd: 'ENTRE AS PARTIDAS.',
+    lede: 'Prepare seu físico entre as partidas, com uma estrutura de quatro semanas que complementa sua rotina de pádel.', plans: 'CONHEÇA OS PROGRAMAS', method: 'COMO FUNCIONA', audience: 'PARA JOGADORES RECREATIVOS ADULTOS · CONTEÚDO EM REVISÃO',
+    ribbon: ['semanas', 'sessões Program', 'níveis de acompanhamento', 'PRÉ-LANÇAMENTO / SEM COBRANÇA'],
+    introKicker: 'O ESPAÇO ENTRE AS PARTIDAS', introTitle: <>VOCÊ JOGA PÁDEL.<br /><em>E COMO TREINA<br />ENTRE AS PARTIDAS?</em></>, intro1: 'A quadra é uma parte do seu jogo. A preparação física pode ajudar a organizar o que você faz entre uma partida e outra, considerando sua rotina, seu tempo e o nível de acompanhamento que escolher.', intro2: 'Guaraní Padel propõe um ciclo de treinamento estruturado para complementar sua prática. Sem promessas de resultados: mais clareza para o seu processo.', journey: 'CONHEÇA O PERCURSO',
+    focus: 'A PROPOSTA', bodyTitle: <>O CORPO<br /><em>TAMBÉM JOGA.</em></>, pillars: [['Força','Uma preparação organizada que complementa o trabalho na quadra.'],['Movimento','Deslocamento e controle corporal fazem parte da estrutura prevista.'],['Recuperação','Preparação e recuperação incluídas como material educativo geral.']],
+    cycle: 'O CICLO / QUATRO SEMANAS', cycleTitle: <>UM PLANO. QUATRO ETAPAS.<br /><em>SEU RITMO.</em></>, cycleIntro: 'A sequência apresenta a estrutura prevista do ciclo. As orientações completas dependem de revisão profissional antes da entrega.', phaseNames: [['Adaptação','Conheça a estrutura e prepare o ritmo.'],['Força','Uma base para treinar com intenção.'],['Potência e agilidade','A progressão prevista do ciclo.'],['Consolidação','Conclua o ciclo e registre sua experiência.']], cycleFoot: 'ESTRUTURA DO PROGRAMA', cycleDisclaimer: 'A duração indica o ciclo; não garante um resultado físico ou esportivo.',
+    material: 'MATERIAIS PREVISTOS', materialTitle: <>UM GUIA PARA<br /><em>CADA ETAPA.</em></>, materialIntro: 'O pacote reúne planejamento, referências de exercícios e registro do processo. Os materiais estão em revisão e ainda não estão disponíveis para compra.', deliverables: [['Guia do atleta','Orientações para entender o ciclo.'],['Plano de quatro semanas','Doze sessões para Program.'],['Biblioteca de exercícios','Fichas previstas para o programa.'],['Preparação e recuperação','Informação geral, sem prescrição individual.'],['Registro de treinamento','Um espaço para anotar sua experiência.']],
+    offersTitle: 'TRÊS FORMAS DE ACOMPANHAMENTO', offersHeading: <>ESCOLHA COMO<br /><em>EVOLUIR.</em></>, offersIntro: 'Os preços foram aprovados para um futuro teste comercial. A compra permanece desativada até a conclusão das verificações necessárias.', offerIntros: ['Uma estrutura para treinar por conta própria.','Um plano adaptado ao seu contexto.','Acompanhamento para dar continuidade ao processo.'], offerItems: [['12 sessões organizadas','17 fichas de exercícios','Guia de preparação e recuperação','Registro de treinamento'],['Avaliação inicial','Adaptação à sua rotina e objetivos','Planejamento individual','Check-in ao final do ciclo'],['Avaliação inicial','Planejamento individual','Check-in semanal','Ajustes durante o mês']], offerNotes: ['Para adultos elegíveis com experiência básica de treinamento.','Opção principal proposta. O escopo depende de revisão profissional.','Serviço mensal proposto, sujeito à disponibilidade e ao escopo final.'], featured: 'OPÇÃO PRINCIPAL PROPOSTA', format: 'VER FORMATO', buy: 'COMPRAR PELO WHATSAPP', offerCaption: 'Gs. = guaranis paraguaios. O botão abre uma mensagem com o plano escolhido para consultar os próximos passos. Os preços podem mudar e ainda não há cobranças ativas.',
+    selectorKicker: 'ORIENTAÇÃO INICIAL', selectorTitle: <>QUAL NÍVEL DE<br /><em>ACOMPANHAMENTO COMBINA COM VOCÊ?</em></>, selectorIntro: 'Responda a algumas perguntas para comparar as modalidades. É uma orientação comercial, não uma avaliação física ou clínica.',
+    professionalKicker: 'SOBRE A PROPOSTA', professionalTitle: <>TREINAMENTO COM<br /><em>CRITÉRIO E CLAREZA.</em></>, professionalText1: 'Cada proposta da Guaraní apresenta seu escopo e sua disponibilidade com clareza. Este programa está em preparação e será disponibilizado após as revisões profissionais e operacionais previstas.', professionalText2: 'O conteúdo não oferece atendimento clínico, tratamento de lesões nem planos nutricionais individuais.',
+    faqKicker: 'ANTES DE COMEÇAR', faqTitle: <>PERGUNTAS<br /><em>FREQUENTES.</em></>, faq: [['Para quem foi pensado?','A proposta é voltada a adultos que jogam pádel recreativo. O plano autônomo exige experiência básica de treinamento e passará por critérios de elegibilidade antes de ficar disponível.'],['O programa substitui meu professor ou minhas partidas?','Não. A preparação física busca complementar sua prática de pádel e o trabalho do seu professor.'],['O que recebo no Program?','A versão prevista inclui doze sessões, fichas de exercícios, um guia educativo de preparação e recuperação e um registro de treinamento. O material está em revisão profissional.'],['O que muda entre as três opções?','Program oferece uma estrutura autônoma. Personalized acrescenta avaliação e adaptação individual com check-in final. Coaching propõe acompanhamento mensal, revisão semanal e ajustes.'],['Posso começar hoje ou pagar agora?','Ainda não. A compra está desativada enquanto são concluídas as revisões profissionais, técnicas e operacionais.'],['Serve para tratar uma lesão?','Não é tratamento nem avaliação clínica. Se você tem dor, lesão ou alguma restrição de saúde, consulte um profissional de saúde antes de treinar.']],
+    interestLabel: 'GUARANÍ PADEL / EM PREPARAÇÃO', interestTitle: <>SEU PRÓXIMO NÍVEL<br /><em>COMEÇA FORA<br />DA QUADRA.</em></>, interestText: 'Estamos concluindo as revisões profissionais, técnicas e operacionais. Se quiser receber novidades ou consultar quando estará disponível, fale conosco pelo WhatsApp. O site não salva seus dados nem processa pagamentos.', interestCta: 'QUERO RECEBER NOVIDADES',
+  } : null;
+  const phasesToShow = pt ? phases.map((phase, index) => ({ ...phase, title: text!.phaseNames[index][0], note: text!.phaseNames[index][1] })) : phases;
+  const offersToShow = pt ? offers.map((offer, index) => ({ ...offer, intro: text!.offerIntros[index], items: text!.offerItems[index], note: text!.offerNotes[index] })) : offers;
+  const faqList = pt ? text!.faq : faqs;
   return (
     <main className="site-shell padel-page">
       <section className="padel-hero">
         <div className="padel-hero-copy">
-          <p className="eyebrow"><span className="eyebrow-mark" /> GUARANÍ PADEL <span className="eyebrow-divider">·</span> PERFORMANCE TRAINING</p>
-          <h1>El partido<br />empieza <em>entre</em><br /><em>partidos.</em></h1>
-          <p className="padel-hero-lede">Prepará tu físico entre partidos, con una estructura de cuatro semanas que complementa tu rutina de pádel.</p>
+          <p className="eyebrow"><span className="eyebrow-mark" /> GUARANÍ PÁDEL <span className="eyebrow-divider">·</span> {pt ? text!.eyebrow : 'PERFORMANCE TRAINING'}</p>
+          <h1>{pt ? <>{text!.titleStart}<br />{text!.titleMiddle}<br /><em>{text!.titleEnd}</em></> : <>El partido<br />empieza <em>entre</em><br /><em>partidos.</em></>}</h1>
+          <p className="padel-hero-lede">{pt ? text!.lede : 'Prepará tu físico entre partidos, con una estructura de cuatro semanas que complementa tu rutina de pádel.'}</p>
           <div className="hero-actions">
-            <a className="button button-gold" href="#planes" data-commerce-event="cta_click" data-analytics-cta="padel_plans_hero">Conocé los programas</a>
-            <a className="text-link" href="#metodo">Cómo funciona</a>
+            <a className="button button-gold" href="#planes" data-commerce-event="cta_click" data-analytics-cta="padel_plans_hero">{pt ? text!.plans : 'Conocé los programas'}</a>
+            <a className="text-link" href="#metodo">{pt ? text!.method : 'Cómo funciona'}</a>
           </div>
-          <p className="hero-small-note">PARA JUGADORES RECREATIVOS ADULTOS <span>·</span> CONTENIDO EN REVISIÓN</p>
+          <p className="hero-small-note">{pt ? text!.audience : 'PARA JUGADORES RECREATIVOS ADULTOS · CONTENIDO EN REVISIÓN'}</p>
         </div>
         <div className="padel-hero-visual">
           <Image src="/images/padel-focus.webp" alt="Jugador de pádel concentrado antes de entrar a la cancha" fill priority sizes="(max-width: 800px) 100vw, 54vw" />
           <div className="visual-scrim" />
-          <div className="visual-coordinates"><span>PREPARACIÓN FÍSICA</span><span>FUERA DE LA CANCHA</span></div>
+          <div className="visual-coordinates"><span>{pt ? 'PREPARAÇÃO FÍSICA' : 'PREPARACIÓN FÍSICA'}</span><span>{pt ? 'FORA DA QUADRA' : 'FUERA DE LA CANCHA'}</span></div>
           <div className="visual-stamp" aria-hidden="true"><span>GUARANÍ PADEL</span><span>PARAGUAY</span></div>
         </div>
         <div className="hero-index" aria-hidden="true"></div>
       </section>
 
-      <div className="padel-ribbon" aria-label="Resumen de la propuesta">
-        <span><b>04</b> semanas</span><i />
-        <span><b>12</b> sesiones Program</span><i />
-        <span><b>03</b> niveles de acompañamiento</span>
-        <span className="ribbon-aside">PRE-LANZAMIENTO / SIN COBROS</span>
+      <div className="padel-ribbon" aria-label={pt ? 'Resumo da proposta' : 'Resumen de la propuesta'}>
+        <span><b>04</b> {pt ? text!.ribbon[0] : 'semanas'}</span><i />
+        <span><b>12</b> {pt ? text!.ribbon[1] : 'sesiones Program'}</span><i />
+        <span><b>03</b> {pt ? text!.ribbon[2] : 'niveles de acompañamiento'}</span>
+        <span className="ribbon-aside">{pt ? text!.ribbon[3] : 'PRE-LANZAMIENTO / SIN COBROS'}</span>
       </div>
 
       <section className="padel-intro section-frame" id="metodo">
-        <div className="section-kicker"><span>01</span><span>EL ESPACIO ENTRE PARTIDOS</span></div>
+        <div className="section-kicker"><span>01</span><span>{pt ? text!.introKicker : 'EL ESPACIO ENTRE PARTIDOS'}</span></div>
         <div className="intro-grid">
-          <h2>Jugás al pádel.<br /><em>¿Y cómo entrenás<br />entre partidos?</em></h2>
-          <div className="intro-copy"><p>La cancha es una parte de tu juego. La preparación física puede ayudarte a ordenar lo que hacés entre una partida y la siguiente, en conexión con tu rutina, tus tiempos y el nivel de apoyo que elegís.</p><p>Guaraní Padel propone un ciclo de entrenamiento estructurado para complementar tu práctica. Sin promesas de resultados: una dirección más clara para tu proceso.</p><a className="inline-arrow" href="#recorrido">Conocé el recorrido</a></div>
+          <h2>{pt ? text!.introTitle : <>Jugás al pádel.<br /><em>¿Y cómo entrenás<br />entre partidos?</em></>}</h2>
+          <div className="intro-copy"><p>{pt ? text!.intro1 : 'La cancha es una parte de tu juego. La preparación física puede ayudarte a ordenar lo que hacés entre una partida y la siguiente, en conexión con tu rutina, tus tiempos y el nivel de apoyo que elegís.'}</p><p>{pt ? text!.intro2 : 'Guaraní Padel propone un ciclo de entrenamiento estructurado para complementar tu práctica. Sin promesas de resultados: una dirección más clara para tu proceso.'}</p><a className="inline-arrow" href="#recorrido">{pt ? text!.journey : 'Conocé el recorrido'}</a></div>
         </div>
       </section>
 
-      <section className="principles-band" aria-label="Pilares de preparación">
-        <div className="principle-lead"><span className="eyebrow">EL ENFOQUE</span><h2>El cuerpo<br /><em>también juega.</em></h2></div>
-        <article><span>01 /</span><h3>Fuerza</h3><p>Una preparación organizada que complementa el trabajo en cancha.</p></article>
-        <article><span>02 /</span><h3>Movimiento</h3><p>Desplazamiento y control corporal forman parte de la estructura prevista.</p></article>
-        <article><span>03 /</span><h3>Recuperación</h3><p>Preparación y recuperación incluidas como material educativo general.</p></article>
+        <section className="principles-band" aria-label={pt ? 'Pilares da preparação' : 'Pilares de preparación'}>
+        <div className="principle-lead"><span className="eyebrow">{pt ? text!.focus : 'EL ENFOQUE'}</span><h2>{pt ? text!.bodyTitle : <>El cuerpo<br /><em>también juega.</em></>}</h2></div>
+        {(pt ? text!.pillars : [['Fuerza','Una preparación organizada que complementa el trabajo en cancha.'],['Movimiento','Desplazamiento y control corporal forman parte de la estructura prevista.'],['Recuperación','Preparación y recuperación incluidas como material educativo general.']]).map(([title,description],index)=><article key={title}><span>0{index+1} /</span><h3>{title}</h3><p>{description}</p></article>)}
       </section>
 
       <section className="cycle-section section-frame" id="recorrido">
-        <div className="section-kicker"><span>02</span><span>EL CICLO / CUATRO SEMANAS</span></div>
-        <div className="cycle-heading"><h2>Un plan. Cuatro etapas.<br /><em>Tu ritmo.</em></h2><p>La secuencia presenta la estructura prevista del ciclo. Las orientaciones completas están sujetas a revisión profesional antes de su entrega.</p></div>
+        <div className="section-kicker"><span>02</span><span>{pt ? text!.cycle : 'EL CICLO / CUATRO SEMANAS'}</span></div>
+        <div className="cycle-heading"><h2>{pt ? text!.cycleTitle : <>Un plan. Cuatro etapas.<br /><em>Tu ritmo.</em></>}</h2><p>{pt ? text!.cycleIntro : 'La secuencia presenta la estructura prevista del ciclo. Las orientaciones completas están sujetas a revisión profesional antes de su entrega.'}</p></div>
         <div className="cycle-rail">
-          {phases.map((phase) => <article className="cycle-step" key={phase.week}><span className="cycle-week">SEMANA {phase.week}</span><h3>{phase.title}</h3><p>{phase.note}</p></article>)}
+          {phasesToShow.map((phase) => <article className="cycle-step" key={phase.week}><span className="cycle-week">{pt ? 'SEMANA' : 'SEMANA'} {phase.week}</span><h3>{phase.title}</h3><p>{phase.note}</p></article>)}
         </div>
-        <div className="cycle-footnote"><span>ESTRUCTURA DE PROGRAMA</span><span>La duración indica el ciclo; no garantiza un resultado físico o deportivo.</span></div>
+        <div className="cycle-footnote"><span>{pt ? text!.cycleFoot : 'ESTRUCTURA DE PROGRAMA'}</span><span>{pt ? text!.cycleDisclaimer : 'La duración indica el ciclo; no garantiza un resultado físico o deportivo.'}</span></div>
       </section>
 
       <section className="deliverables-section">
         <div className="section-frame deliverables-layout">
-          <div className="deliverables-intro"><div className="section-kicker"><span>03</span><span>EL MATERIAL PREVISTO</span></div><h2>Una guía para<br /><em>cada paso.</em></h2><p>El paquete combina planificación, referencias de ejercicio y registro del proceso. Los materiales siguen en revisión y todavía no están disponibles para compra.</p></div>
+          <div className="deliverables-intro"><div className="section-kicker"><span>03</span><span>{pt ? text!.material : 'EL MATERIAL PREVISTO'}</span></div><h2>{pt ? text!.materialTitle : <>Una guía para<br /><em>cada paso.</em></>}</h2><p>{pt ? text!.materialIntro : 'El paquete combina planificación, referencias de ejercicio y registro del proceso. Los materiales siguen en revisión y todavía no están disponibles para compra.'}</p></div>
           <div className="deliverable-list">
-            <div><span>START</span><strong>Guía del atleta</strong><small>Orientación para entender el ciclo.</small><b>01</b></div>
-            <div><span>TRAIN</span><strong>Plan de cuatro semanas</strong><small>Doce sesiones para Program.</small><b>02</b></div>
-            <div><span>MOVE</span><strong>Biblioteca de ejercicios</strong><small>Fichas previstas para el programa.</small><b>03</b></div>
-            <div><span>RECOVER</span><strong>Preparación y recuperación</strong><small>Información general, no prescripción individual.</small><b>04</b></div>
-            <div><span>TRACK</span><strong>Registro de entrenamiento</strong><small>Un espacio para anotar tu experiencia.</small><b>05</b></div>
+            {(['START','TRAIN','MOVE','RECOVER','TRACK']).map((label,index)=><div key={label}><span>{label}</span><strong>{pt ? text!.deliverables[index][0] : ['Guía del atleta','Plan de cuatro semanas','Biblioteca de ejercicios','Preparación y recuperación','Registro de entrenamiento'][index]}</strong><small>{pt ? text!.deliverables[index][1] : ['Orientación para entender el ciclo.','Doce sesiones para Program.','Fichas previstas para el programa.','Información general, no prescripción individual.','Un espacio para anotar tu experiencia.'][index]}</small><b>0{index+1}</b></div>)}
           </div>
         </div>
       </section>
 
       <section className="offer-section section-frame" id="planes">
-        <div className="section-kicker"><span>04</span><span>TRES FORMAS DE ACOMPAÑARTE</span></div>
-        <div className="offer-heading"><h2>Elegí cómo<br /><em>evolucionar.</em></h2><p>Los precios están aprobados para una prueba comercial futura. La compra sigue deshabilitada hasta completar los controles correspondientes.</p></div>
+        <div className="section-kicker"><span>04</span><span>{pt ? text!.offersTitle : 'TRES FORMAS DE ACOMPAÑARTE'}</span></div>
+        <div className="offer-heading"><h2>{pt ? text!.offersHeading : <>Elegí cómo<br /><em>evolucionar.</em></>}</h2><p>{pt ? text!.offersIntro : 'Los precios están aprobados para una prueba comercial futura. La compra sigue deshabilitada hasta completar los controles correspondientes.'}</p></div>
         <div className="offer-grid">
-          {offers.map((offer) => (
+          {offersToShow.map((offer) => (
             <article className={`offer-card${offer.featured ? ' offer-card-featured' : ''}`} key={offer.slug}>
-              <div className="offer-top"><span>{offer.number} / GUARANÍ PADEL</span>{offer.featured && <span className="offer-proposed">OPCIÓN PRINCIPAL PROPUESTA</span>}</div>
+              <div className="offer-top"><span>{offer.number} / GUARANÍ PADEL</span>{offer.featured && <span className="offer-proposed">{pt ? text!.featured : 'OPCIÓN PRINCIPAL PROPUESTA'}</span>}</div>
               <h3>{offer.name}</h3>
               <p className="offer-intro">{offer.intro}</p>
-              <p className="offer-price"><strong>{offer.price}</strong><span>{offer.period}</span></p>
+              <p className="offer-price"><strong>{offer.price}</strong><span>{pt ? offer.period.replace('/ mes','/ mês') : offer.period}</span></p>
               <ul>{offer.items.map((item) => <li key={item}>{item}</li>)}</ul>
               <p className="offer-note">{offer.note}</p>
               <div className="offer-actions">
-                <Link className={offer.featured ? 'button button-gold' : 'button button-outline'} href={`/programas/${offer.slug}`} data-commerce-event="offer_select" data-product={offer.slug}>Ver formato</Link>
-                <a className="button button-whatsapp" href={programWhatsAppLink(offer.name, `${offer.price} ${offer.period}`)} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-product={offer.slug}>Comprar por WhatsApp</a>
+                <Link className={offer.featured ? 'button button-gold' : 'button button-outline'} href={`${pt ? '/pt-br' : ''}/programas/${offer.slug}`} data-commerce-event="offer_select" data-product={offer.slug}>{pt ? text!.format : 'Ver formato'}</Link>
+                <a className="button button-whatsapp" href={programWhatsAppLink(offer.name, `${offer.price} ${pt ? offer.period.replace('/ mes','/ mês') : offer.period}`, 'Padel', pt ? 'pt-BR' : 'es-PY')} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-product={offer.slug}>{pt ? text!.buy : 'Comprar por WhatsApp'}</a>
               </div>
             </article>
           ))}
         </div>
-        <p className="offer-caption">Gs. = guaraníes paraguayos. El botón abre WhatsApp con el plan elegido para consultar los próximos pasos. Los precios pueden revisarse y todavía no hay cobros activos.</p>
+        <p className="offer-caption">{pt ? text!.offerCaption : 'Gs. = guaraníes paraguayos. El botón abre WhatsApp con el plan elegido para consultar los próximos pasos. Los precios pueden revisarse y todavía no hay cobros activos.'}</p>
       </section>
 
       <section className="selector-section">
-        <div className="section-frame"><div className="section-kicker"><span>05</span><span>UNA ORIENTACIÓN INICIAL</span></div><div className="selector-intro"><h2>¿Qué nivel de apoyo<br /><em>te queda mejor?</em></h2><p>Respondé unas preguntas para comparar las modalidades. Es una orientación comercial, no una evaluación física ni clínica.</p></div></div>
-        <ProgramSelector />
+        <div className="section-frame"><div className="section-kicker"><span>05</span><span>{pt ? text!.selectorKicker : 'UNA ORIENTACIÓN INICIAL'}</span></div><div className="selector-intro"><h2>{pt ? text!.selectorTitle : <>¿Qué nivel de apoyo<br /><em>te queda mejor?</em></>}</h2><p>{pt ? text!.selectorIntro : 'Respondé unas preguntas para comparar las modalidades. Es una orientación comercial, no una evaluación física ni clínica.'}</p></div></div>
+        <ProgramSelector locale={locale} />
       </section>
 
       <section className="professional-section section-frame">
-        <div className="section-kicker"><span>06</span><span>RESPONSABILIDAD PROFESIONAL</span></div>
-        <div className="professional-layout"><div><p className="eyebrow">GUARANÍ PERFORMANCE LAB</p><h2>Preparación con<br /><em>responsabilidad.</em></h2></div><div><p>Igor Da Silva es el responsable del proyecto Guaraní Performance Lab. La formación, habilitación y alcance profesional para la entrega de cada servicio están pendientes de verificación y revisión antes de abrir inscripciones.</p><p>Por eso, este sitio presenta una propuesta en preparación. No ofrece asesoramiento clínico, atención de lesiones ni planes nutricionales individuales.</p></div></div>
+        <div className="section-kicker"><span>06</span><span>{pt ? text!.professionalKicker : 'SOBRE LA PROPUESTA'}</span></div>
+        <div className="professional-layout"><div><p className="eyebrow">GUARANÍ PERFORMANCE LAB</p><h2>{pt ? text!.professionalTitle : <>Una propuesta<br /><em>con criterio.</em></>}</h2></div><div><p>{pt ? text!.professionalText1 : 'Cada propuesta de Guaraní comunica con claridad su alcance y disponibilidad. Este programa está en preparación y se presentará una vez completadas las revisiones profesionales y operativas previstas.'}</p><p>{pt ? text!.professionalText2 : 'El contenido no ofrece atención clínica, tratamiento de lesiones ni planes nutricionales individuales.'}</p></div></div>
       </section>
 
       <section className="faq-section section-frame" id="preguntas">
-        <div className="section-kicker"><span>07</span><span>ANTES DE EMPEZAR</span></div><div className="faq-layout"><h2>Preguntas<br /><em>frecuentes.</em></h2><div className="faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div>
+        <div className="section-kicker"><span>07</span><span>{pt ? text!.faqKicker : 'ANTES DE EMPEZAR'}</span></div><div className="faq-layout"><h2>{pt ? text!.faqTitle : <>Preguntas<br /><em>frecuentes.</em></>}</h2><div className="faq-list">{faqList.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div>
       </section>
 
       <section className="interest-section" id="interes">
-        <p className="eyebrow">GUARANÍ PADEL / EN PREPARACIÓN</p><h2>Tu próximo nivel<br /><em>empieza fuera<br />de la cancha.</em></h2>
-        <p>Estamos completando la revisión profesional, técnica y operativa. Si querés recibir novedades o consultar cuándo se habilita, escribinos por WhatsApp. El sitio no guarda tus datos ni procesa pagos.</p>
-        <a className="button button-light" href={verticalInterestLink('Padel')} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-category="padel">Quiero recibir novedades</a>
-        <span className="interest-signoff">TU POTENCIAL. EN EVOLUCIÓN.</span>
+        <p className="eyebrow">{pt ? text!.interestLabel : 'GUARANÍ PADEL / EN PREPARACIÓN'}</p><h2>{pt ? text!.interestTitle : <>Tu próximo nivel<br /><em>empieza fuera<br />de la cancha.</em></>}</h2>
+        <p>{pt ? text!.interestText : 'Estamos completando la revisión profesional, técnica y operativa. Si querés recibir novedades o consultar cuándo se habilita, escribinos por WhatsApp. El sitio no guarda tus datos ni procesa pagos.'}</p>
+        <a className="button button-light" href={verticalInterestLink('Padel', undefined, pt ? 'pt-BR' : 'es-PY')} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-category="padel">{pt ? text!.interestCta : 'Quiero recibir novedades'}</a>
+        <span className="interest-signoff">{pt ? 'SEU POTENCIAL. EM EVOLUÇÃO.' : 'TU POTENCIAL. EN EVOLUCIÓN.'}</span>
       </section>
     </main>
   );

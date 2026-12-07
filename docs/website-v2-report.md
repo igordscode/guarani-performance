@@ -1,36 +1,31 @@
-# Guaraní Padel V2 — Entrega de implementación
+# Guaraní Performance Lab — refinamiento del sitio
 
-- Branch: `codex/website-padel-v2`
-- Commit enviado: `6ebc782d418ff4fd3012efa882e04b297c15cc38` (`feat: evolui site e landing de padel`)
-- Preview local: `http://localhost:3000/padel`
-- Sitio oficial: `https://github.com/igordscode/guarani-performance`
-- Vercel: preview automático pendiente de aparecer para este SHA; el último chequeo no encontró deployment.
+- Rama de trabajo: `codex/website-padel-v2`.
+- Repositorio: `https://github.com/igordscode/guarani-performance`.
+- Sitio: `https://guaraniperformance.idsflows.com/`.
+- Los cambios enviados a `main` activan la publicación automática en Vercel.
 
-## Cambios
+## Cambios entregados
 
-- Home multivertical y navegación compartida con la marca oficial.
-- Landing `/padel` con narrativa, ciclo previsto, materiales, comparación de tres planes, FAQ y orientador comercial.
-- Precios mostrados como prueba futura; pagos online y captura automatizada de datos siguen desactivados. Los enlaces de WhatsApp preparan una consulta de contacto y requieren que la persona revise y envíe el mensaje.
-- Integrados el wordmark horizontal y la fotografía Padel proporcionados en la carpeta de identidad, optimizados para web.
-- Gym y Academy siguen accesibles como verticales en desarrollo; Football y Combat no se presentan como disponibles.
+- Navegación y páginas con selector entre español y portugués brasileño. La versión PT-BR vive bajo `/pt-br`; las rutas existentes mantienen el español.
+- Secciones de Padel, Gym, Combat y Academy localizadas. Combat explica que la propuesta sigue en preparación y permite iniciar una consulta por WhatsApp.
+- La página de Padel y los detalles de los programas tienen textos y CTA localizados. Los botones de consulta muestran texto legible con contraste alto y preparan un mensaje para que la persona lo revise y envíe.
+- Las listas de entregables ya no usan el símbolo “+”, que podía sugerir que eran controles expandibles.
+- En Academy, el aviso educativo y de privacidad quedó en un bloque informativo al pie de la biblioteca de cursos.
+- Se retiró de la experiencia pública el texto personal sobre la verificación de credenciales. El programa sigue identificado como propuesta en preparación.
+- Se conservaron las fotografías de identidad que ya estaban en el proyecto; no se generaron imágenes nuevas en este refinamiento.
+- Los pagos online y el almacenamiento automático de contactos siguen desactivados.
 
-## Verificación ejecutada
+## Verificación realizada
 
 - `npm run typecheck`: correcto.
-- `npm run build`: correcto; las 19 páginas estáticas se generaron.
-- Inspección visual en Chrome: desktop y viewport móvil. El flujo, la jerarquía, la oferta, la navegación y el selector se inspeccionaron. Las capturas persistentes se deben adjuntar cuando el preview de Vercel esté disponible.
-- GitHub: push confirmado; branch remota creada y limpia.
+- `npm run build`: correcto; 37 rutas estáticas.
+- Inspección visual local: Home, Combat, Academy y detalle de programa en desktop; Padel y detalle de programa en móvil a 390 px.
+- `git diff --check`: correcto antes del commit.
 
-## Pendientes/gates
+## Alcance y límites
 
-- Lista de interés: sin destino/backend confirmado; el sitio explica que no recopila datos. No se finge un formulario.
-- Profesional: formación, habilitación y alcance permanecen por verificar.
-- Material del programa sujeto a revisión; no se publican documentos pagos.
-- Falta confirmar deployment Vercel, inspección del preview remoto y actualizar GPL-OPS con su URL definitiva.
-- No se realizó merge a producción, no se publicó ningún pago ni se inició cobro.
-
-## Refinamiento visual posterior
-
-- Se reemplazaron ornamentos geométricos por fotografías de Padel, Gym y Combat provenientes de la carpeta de identidad existente.
-- Las verticales destacadas ahora son Padel, Gym y Combat; Academy tiene una página y un espacio propios con estado “Próximamente”.
-- Se retiraron aros, marcadores circulares y otros motivos sin función de contenido.
+- Los CTA de WhatsApp abren una consulta preescrita, no envían el mensaje automáticamente ni registran a la persona en una lista.
+- Compra y cobro web permanecen deshabilitados.
+- El contenido de entrenamiento sigue sujeto a revisión profesional antes de abrir inscripciones.
+- Las fotografías podrán renovarse en una etapa posterior con los nuevos materiales visuales.

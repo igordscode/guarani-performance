@@ -1,6 +1,6 @@
 # Guaraní Performance Lab
 
-Sitio en Next.js App Router y TypeScript, en español de Paraguay.
+Sitio em Next.js App Router e TypeScript, com espanhol paraguaio em `/` e português brasileiro em `/pt-br`.
 
 ## Preview local
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Abrí `http://localhost:3000`; la landing prioritaria está en `/padel`.
+Abra `http://localhost:3000`; a página de Padel está em `/padel` (espanhol) e `/pt-br/padel` (português brasileiro).
 
 ## Verificación
 

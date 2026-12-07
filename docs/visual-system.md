@@ -6,7 +6,7 @@
 - Firma: **Tu potencial. En evolución.**
 - Pilares: **Entrenamiento. Ciencia. Rendimiento.**
 - Dirección creativa: **The Art of Performance.**
-- Idioma: español de Paraguay, con voseo natural.
+- Idiomas: español de Paraguay, con voseo natural, y portugués brasileño (`/pt-br`).
 
 ## Tokens de color
 
@@ -32,8 +32,8 @@ Los originales permanecen en la carpeta de identidad. El wordmark de origen tien
 
 ## Componentes editoriales
 
-- Firma común y navegación: `app/layout.tsx`.
-- Home multivertical: `app/page.tsx`.
+- Firma común y navegación: `app/layout.tsx` y `components/SiteChrome.tsx`.
+- Home multivertical: `components/HomeLanding.tsx`.
 - Landing Padel: `components/PadelLanding.tsx`.
 - Orientador comercial: `components/ProgramSelector.tsx`.
 - Fichas y estados de productos conservan las rutas existentes `/programas/[slug]`.
@@ -49,5 +49,8 @@ Los precios se muestran como valores aprobados para una prueba futura, no como e
 
 - La página principal destaca Padel, Gym y Combat con fotografías recortadas desde la carpeta de identidad entregada por el propietario del proyecto.
 - Academy tiene una sección independiente de próxima apertura; no se presenta como una vertical de entrenamiento disponible.
-- Las páginas Gym y Combat utilizan sus fotografías correspondientes. La composición elimina aros, puntos de timeline y círculos ornamentales; las líneas restantes cumplen funciones de separación o lectura.
+- Las páginas Gym y Combat utilizan sus fotografías correspondientes. Combat ahora muestra una sección de lanzamiento en preparación en lugar de un catálogo vacío.
+- La propuesta no muestra como pendiente la cualificación personal del responsable; mantiene claros el estado de preparación, la revisión pendiente del programa y sus límites.
+- La página Academy organiza los avisos generales y el contacto de WhatsApp en un bloque informativo al pie de la biblioteca.
+- Las rutas de Home, Padel, Gym, Combat, Academy, programas, experiencia y calendario de entrenamiento tienen una versión en portugués brasileño.
 - Combat y Academy aparecen en la navegación compartida.
