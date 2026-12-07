@@ -1,0 +1,9 @@
+'use client';
+import {useState} from 'react';
+import {buildCalendar,padelPreview} from '../lib/training';
+const calendar=buildCalendar(padelPreview);
+export default function TrainingCalendar(){
+ const [week,setWeek]=useState(1);const [selected,setSelected]=useState(calendar[0].id);
+ const session=calendar.find(s=>s.id===selected)!;
+ return <main className="section onboarding-preview"><p className="eyebrow">GUARANI / TRAINING EXPERIENCE</p><h1>{padelPreview.title}</h1><p>Vista previa del calendario: cuatro semanas, doce sesiones. No es un plan activo ni una prescripción. El contenido técnico requiere revisión y acceso autorizado.</p><div className="onboarding-shell"><nav className="onboarding-steps" aria-label="Semanas">{Array.from({length:padelPreview.weeks},(_,i)=><button key={i} type="button" aria-current={week===i+1?'step':undefined} onClick={()=>{setWeek(i+1);setSelected(calendar.find(s=>s.week===i+1)!.id)}}>Semana {i+1}</button>)}</nav><section className="onboarding-card"><h2>Semana {week}</h2><div className="onboarding-steps" aria-label="Sesiones">{calendar.filter(s=>s.week===week).map(s=><button type="button" key={s.id} aria-current={selected===s.id?'step':undefined} onClick={()=>setSelected(s.id)}><span>{String(s.position).padStart(2,'0')}</span>{s.kind.title}</button>)}</div><div aria-live="polite"><p className="eyebrow">SESIÓN {session.position} / {calendar.length}</p><h3>{session.kind.title}</h3><ul className="feature-list"><li>Calentamiento</li><li>Parte central</li><li>Cierre y registro</li></ul><p>Los ejercicios, cargas, intervalos y progresiones no están disponibles en esta vista previa.</p></div></section></div><a href="/experiencia/padel-program">Volver a la experiencia</a></main>
+}
