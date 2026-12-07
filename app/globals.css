@@ -10,3 +10,22 @@ html{scroll-behavior:smooth}#programas{scroll-margin-top:24px}.section>p:not(.ey
 .photographic-hero{background-image:linear-gradient(90deg,rgba(9,39,31,.98) 0%,rgba(9,39,31,.82) 48%,rgba(9,39,31,.24) 100%),url('/images/home-hero.webp');background-position:center;background-size:cover}.photographic-hero .motion-art{background:rgba(9,39,31,.74);backdrop-filter:blur(8px)}.photographic-track.track-padel .track-art{background:linear-gradient(0deg,#123d3255,transparent),url('/images/padel-hero.webp') center/cover}.photographic-track.track-gym .track-art{background:linear-gradient(0deg,#123d3255,transparent),url('/images/gym-hero.webp') center/cover}.photographic-track .track-art{height:180px;border-radius:8px;margin-top:14px}.photographic-track.track-padel .track-art,.photographic-track.track-gym .track-art{color:transparent}@media(max-width:760px){.photographic-hero{background-image:linear-gradient(180deg,#09271fdd,#09271f99),url('/images/home-hero.webp')}.photographic-track .track-art{height:190px}}
 
 .editorial-home .category-hero{min-height:0;padding:clamp(32px,6vw,80px);border-radius:18px;background-size:cover;background-position:center}.category-hero h1{font-size:clamp(36px,5vw,70px);max-width:13ch;line-height:1.04}.category-hero.category-padel{background-image:linear-gradient(90deg,#09271ff5,#09271f66),url('/images/padel-hero.webp')}.category-hero.category-gym{background-image:linear-gradient(90deg,#09271ff5,#09271f66),url('/images/gym-hero.webp')}.offer-photo{aspect-ratio:4/3;background-color:#315446;background-position:center;background-size:cover;border-radius:9px;margin-bottom:18px}.editorial-home .section{padding:clamp(28px,5vw,60px) 0}.editorial-home .tile h3{font-size:clamp(22px,2.5vw,32px)}
+
+/* Athlete journey preview */
+.onboarding-preview{max-width:1160px;margin-inline:auto;padding-block:clamp(32px,6vw,80px)}
+.onboarding-preview h1{font-size:clamp(32px,5vw,54px);line-height:1.08;max-width:18ch}
+.onboarding-shell{display:grid;grid-template-columns:minmax(210px,1fr) minmax(0,2.2fr);gap:24px;margin:32px 0;align-items:start}
+.onboarding-steps{display:flex;flex-direction:column;gap:8px}
+.onboarding-steps button,.onboarding-actions button:not(.cta),.onboarding-card>button{font:inherit;color:inherit;background:transparent;border:1px solid #b8bfb6;border-radius:10px;padding:14px;cursor:pointer;text-align:left}
+.onboarding-steps button{display:flex;gap:12px;align-items:center}
+.onboarding-steps button span{font-size:.8rem;color:#80602a;font-weight:700}
+.onboarding-steps button[aria-current=step]{background:#123D32;color:#fff;border-color:#123D32}
+.onboarding-steps button[aria-current=step] span{color:#D3B575}
+.onboarding-card{background:#fff;color:#141A17;border:1px solid #d7ddd5;border-radius:18px;padding:clamp(20px,4vw,40px)}
+.onboarding-card progress{width:100%;height:8px;accent-color:#A27E39;margin-bottom:24px}
+.onboarding-card h2{font-size:clamp(24px,4vw,38px);line-height:1.15}
+.onboarding-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-top:24px}
+.onboarding-actions button{font:inherit;cursor:pointer}
+.onboarding-actions button:disabled{opacity:.45;cursor:default}
+.onboarding-preview button:focus-visible{outline:3px solid #A27E39;outline-offset:3px}
+@media(max-width:760px){.onboarding-shell{grid-template-columns:1fr}.onboarding-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.onboarding-steps button{font-size:.82rem;padding:10px;overflow-wrap:anywhere}.onboarding-actions{flex-direction:column}.onboarding-actions button{text-align:center}}
