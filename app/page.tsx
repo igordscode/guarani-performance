@@ -1,9 +1,9 @@
 import Link from 'next/link';
 
 const verticals = [
-  { number: '01', title: 'Padel', note: 'Preparación para lo que pasa entre partidos.', href: '/padel', className: 'vertical-padel', status: 'DISPONIBLE PARA CONOCER' },
-  { number: '02', title: 'Gym', note: 'Fuerza y progresión con una dirección clara.', href: '/gym', className: 'vertical-gym', status: 'EXPLORAR' },
-  { number: '03', title: 'Academy', note: 'Conocimiento para entrenar con criterio.', href: '/academy', className: 'vertical-academy', status: 'EXPLORAR' },
+  { title: 'Padel', note: 'Preparación para lo que pasa entre partidos.', href: '/padel', className: 'vertical-padel', status: 'CONOCER' },
+  { title: 'Gym', note: 'Fuerza y progresión con una dirección clara.', href: '/gym', className: 'vertical-gym', status: 'EN DESARROLLO' },
+  { title: 'Combat', note: 'Preparación física para deportes de combate.', href: '/combat', className: 'vertical-combat', status: 'EN DESARROLLO' },
 ];
 
 export default function Home() {
@@ -18,10 +18,10 @@ export default function Home() {
             <Link className="button button-gold" href="/padel">Descubrí Guaraní Padel <span aria-hidden="true">↗</span></Link>
             <a className="text-link" href="#verticales">Conocé las verticales <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="home-signature"><span>ENTRENAMIENTO</span><i /> <span>CIENCIA</span><i /> <span>RENDIMIENTO</span></div>
+          <div className="home-signature"><span>ENTRENAMIENTO</span> <span>CIENCIA</span> <span>RENDIMIENTO</span></div>
         </div>
         <div className="home-hero-image" role="img" aria-label="Jugador de pádel concentrado antes de entrar en la cancha">
-          <div className="image-caption"><span>01 — PREPARACIÓN</span><span>FUERA DE LA CANCHA</span></div>
+          <div className="image-caption"><span>PREPARACIÓN</span><span>FUERA DE LA CANCHA</span></div>
         </div>
         <div className="home-index" aria-hidden="true">GPL / 001</div>
       </section>
@@ -33,20 +33,23 @@ export default function Home() {
 
       <section className="vertical-grid" aria-label="Verticales de Guaraní Performance Lab">
         {verticals.map((vertical) => (
-          <Link className={`vertical-card ${vertical.className}`} href={vertical.href} key={vertical.number}>
-            <span className="vertical-number">{vertical.number} / GPL</span>
-            <span className="vertical-orbit" aria-hidden="true"><span /></span>
+          <Link className={`vertical-card ${vertical.className}`} href={vertical.href} key={vertical.title}>
+            <span className="vertical-photo" aria-hidden="true" />
             <span className="vertical-status">{vertical.status}</span>
             <h3>{vertical.title}</h3>
             <p>{vertical.note}</p>
-            <span className="vertical-arrow" aria-hidden="true">↗</span>
           </Link>
         ))}
       </section>
 
+      <section className="academy-teaser">
+        <div><p className="eyebrow">GUARANÍ ACADEMY</p><h2>Aprender también<br /><em>es entrenar.</em></h2></div>
+        <div><p>Una sección dedicada a fundamentos, criterio y educación para el rendimiento. La estamos preparando.</p><Link className="text-link" href="/academy">Academy, próximamente <span aria-hidden="true">↗</span></Link></div>
+      </section>
+
       <section className="expansion-band">
         <span className="eyebrow">EN DESARROLLO</span>
-        <p>Football <i /> Combat</p>
+        <p>Football  Combat</p>
         <span>Las próximas verticales de Guaraní.</span>
       </section>
 

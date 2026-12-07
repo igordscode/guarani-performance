@@ -59,7 +59,7 @@ export default function PadelLanding() {
     <main className="site-shell padel-page">
       <section className="padel-hero">
         <div className="padel-hero-copy">
-          <p className="eyebrow"><span className="eyebrow-mark" /> GUARANÍ PADEL <span className="eyebrow-divider">/</span> PERFORMANCE TRAINING</p>
+          <p className="eyebrow"><span className="eyebrow-mark" /> GUARANÍ PADEL <span className="eyebrow-divider">·</span> PERFORMANCE TRAINING</p>
           <h1>El partido<br />empieza <em>entre</em><br /><em>partidos.</em></h1>
           <p className="padel-hero-lede">Prepará tu físico entre partidos, con una estructura de cuatro semanas que complementa tu rutina de pádel.</p>
           <div className="hero-actions">
@@ -71,10 +71,10 @@ export default function PadelLanding() {
         <div className="padel-hero-visual">
           <Image src="/images/padel-focus.webp" alt="Jugador de pádel concentrado antes de entrar a la cancha" fill priority sizes="(max-width: 800px) 100vw, 54vw" />
           <div className="visual-scrim" />
-          <div className="visual-coordinates"><span>PREPARACIÓN / 01</span><span>FUERA DE LA CANCHA</span></div>
-          <div className="visual-stamp" aria-hidden="true"><span>GPL</span><i>·</i><span>PADEL</span><i>·</i><span>PY</span></div>
+          <div className="visual-coordinates"><span>PREPARACIÓN FÍSICA</span><span>FUERA DE LA CANCHA</span></div>
+          <div className="visual-stamp" aria-hidden="true"><span>GUARANÍ PADEL</span><span>PARAGUAY</span></div>
         </div>
-        <div className="hero-index" aria-hidden="true">01—04 <span>WEEKS</span></div>
+        <div className="hero-index" aria-hidden="true"></div>
       </section>
 
       <div className="padel-ribbon" aria-label="Resumen de la propuesta">
@@ -103,7 +103,7 @@ export default function PadelLanding() {
         <div className="section-kicker"><span>02</span><span>EL CICLO / CUATRO SEMANAS</span></div>
         <div className="cycle-heading"><h2>Un plan. Cuatro etapas.<br /><em>Tu ritmo.</em></h2><p>La secuencia presenta la estructura prevista del ciclo. Las orientaciones completas están sujetas a revisión profesional antes de su entrega.</p></div>
         <div className="cycle-rail">
-          {phases.map((phase) => <article className="cycle-step" key={phase.week}><span className="cycle-week">SEMANA {phase.week}</span><span className="cycle-node" aria-hidden="true" /><h3>{phase.title}</h3><p>{phase.note}</p></article>)}
+          {phases.map((phase) => <article className="cycle-step" key={phase.week}><span className="cycle-week">SEMANA {phase.week}</span><h3>{phase.title}</h3><p>{phase.note}</p></article>)}
         </div>
         <div className="cycle-footnote"><span>ESTRUCTURA DE PROGRAMA</span><span>La duración indica el ciclo; no garantiza un resultado físico o deportivo.</span></div>
       </section>

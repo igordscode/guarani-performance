@@ -28,3 +28,9 @@
 - Material del programa sujeto a revisión; no se publican documentos pagos.
 - Falta confirmar deployment Vercel, inspección del preview remoto y actualizar GPL-OPS con su URL definitiva.
 - No se realizó merge a producción, no se publicó ningún pago ni se inició cobro.
+
+## Refinamiento visual posterior
+
+- Se reemplazaron ornamentos geométricos por fotografías de Padel, Gym y Combat provenientes de la carpeta de identidad existente.
+- Las verticales destacadas ahora son Padel, Gym y Combat; Academy tiene una página y un espacio propios con estado “Próximamente”.
+- Se retiraron aros, marcadores circulares y otros motivos sin función de contenido.

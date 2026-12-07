@@ -44,3 +44,10 @@ La composición utiliza márgenes amplios, títulos editoriales, líneas de nave
 ## Límites de publicación
 
 Los precios se muestran como valores aprobados para una prueba futura, no como evidencia de demanda. No hay checkout ni enlace de WhatsApp activo. El paquete de entrenamiento, las credenciales y la lista de interés están en revisión; el sitio comunica estos estados y no ofrece materiales pagos.
+
+## Refinamiento de verticales
+
+- La página principal destaca Padel, Gym y Combat con fotografías recortadas desde la carpeta de identidad entregada por el propietario del proyecto.
+- Academy tiene una sección independiente de próxima apertura; no se presenta como una vertical de entrenamiento disponible.
+- Las páginas Gym y Combat utilizan sus fotografías correspondientes. La composición elimina aros, puntos de timeline y círculos ornamentales; las líneas restantes cumplen funciones de separación o lectura.
+- Combat y Academy aparecen en la navegación compartida.
