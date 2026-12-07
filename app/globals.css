@@ -158,3 +158,34 @@ html{scroll-padding-top:100px;scroll-behavior:smooth}body{background:var(--carbo
 .vertical-number,.vertical-orbit,.closing-cta:after,.interest-section:after,.cycle-rail:before,.cycle-node{display:none!important}
 .image-caption{letter-spacing:.18em}
 @media(max-width:640px){.vertical-grid{grid-template-columns:1fr;gap:10px}.vertical-card{min-height:360px;padding:22px}.vertical-card .vertical-status{top:20px;right:18px}.vertical-card h3{font-size:46px}.home-signature{gap:10px;flex-wrap:wrap}.home-hero h1{font-size:clamp(52px,13vw,72px)}}
+
+/* Guaraní Academy: upcoming learning routes presented as a course library. */
+.academy-page{padding:0 clamp(18px,5vw,76px);background:var(--carbon)}
+.academy-hero{display:grid;grid-template-columns:1.08fr .92fr;max-width:none!important;min-height:560px;align-items:stretch;border-bottom:1px solid var(--line)}
+.academy-hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:70px 28px 70px 0}
+.academy-hero h1{margin:22px 0;font-size:clamp(54px,5.5vw,80px)}
+.academy-hero-copy>p:not(.eyebrow){max-width:480px;color:#bec5be;font-size:16px;line-height:1.7}
+.academy-hero-image{position:relative;min-height:460px;background:linear-gradient(90deg,#080b0860,#080b0810 40%,#080b0830),url('/images/combat-athlete.webp') center 35%/cover}
+.academy-library{max-width:none!important;padding:clamp(62px,8vw,112px) 0}
+.academy-library-heading{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;align-items:end;margin-bottom:36px}
+.academy-library-heading .eyebrow{grid-column:1/-1;margin:0 0 12px}
+.academy-library-heading h2{margin:0;font-family:var(--display);font-size:clamp(40px,5vw,64px);font-weight:500;line-height:.92;text-transform:uppercase}
+.academy-library-heading h2 em{color:var(--gold);font-style:normal}
+.academy-library-heading>p:last-child{max-width:390px;margin:0 0 4px;color:#aeb7af;font-size:14px;line-height:1.7}
+.academy-course-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(230px,1fr));gap:12px}
+.academy-course{position:relative;display:flex;min-height:230px;overflow:hidden;background:#111711}
+.academy-course:first-child{grid-row:span 2;min-height:472px}
+.academy-course:after{position:absolute;inset:0;z-index:1;content:"";background:linear-gradient(0deg,#080b08f2 0%,#080b0880 48%,#080b0820 100%)}
+.academy-course-image{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;transition:transform .5s ease}
+.academy-course:hover .academy-course-image{transform:scale(1.035)}
+.academy-course-nutrition .academy-course-image{background-image:url('/images/academy-cover.webp');background-position:center 34%}
+.academy-course-supplements .academy-course-image{background-image:url('/images/gym-athlete.webp');background-position:center 35%}
+.academy-course-matchday .academy-course-image{background-image:url('/images/padel-focus.webp');background-position:center 38%}
+.academy-course-copy{position:relative;z-index:2;display:flex;width:100%;flex-direction:column;justify-content:flex-end;padding:24px}
+.academy-course-copy .eyebrow{margin:0 0 10px;color:var(--gold);font-size:9px}
+.academy-course-copy h3{max-width:17ch;margin:0 0 8px;font-family:var(--display);font-size:clamp(28px,3.2vw,42px);font-weight:500;line-height:.94;text-transform:uppercase}
+.academy-course-copy>p:not(.eyebrow){max-width:38ch;margin:0;color:#d3d8d1;font-size:12px;line-height:1.6}
+.academy-course-copy>span{align-self:flex-start;margin-top:17px;padding-top:10px;border-top:1px solid #f5f5f54a;color:#f1d27c;font-size:8px;font-weight:700;letter-spacing:.17em}
+.academy-footnote{margin:18px 0 0;color:#849087;font-size:10px;line-height:1.6}
+@media(max-width:900px){.academy-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.academy-course:first-child{grid-row:auto;min-height:360px}.academy-course{min-height:360px}.academy-course:nth-child(3){grid-column:1/-1;min-height:280px}}
+@media(max-width:640px){.academy-page{padding-inline:18px}.academy-hero{grid-template-columns:1fr;min-height:0}.academy-hero-copy{padding:66px 0 32px}.academy-hero h1{font-size:clamp(48px,13vw,72px)}.academy-hero-image{min-height:340px;margin-inline:-18px}.academy-library-heading{grid-template-columns:1fr;gap:14px}.academy-library-heading .eyebrow{grid-column:auto;margin-bottom:0}.academy-library-heading h2{font-size:clamp(42px,11vw,62px)}.academy-library-heading>p:last-child{font-size:13px}.academy-course-grid{grid-template-columns:1fr;gap:10px}.academy-course,.academy-course:first-child,.academy-course:nth-child(3){grid-column:auto;min-height:350px}.academy-course-copy{padding:22px}.academy-course-copy h3{font-size:38px}}

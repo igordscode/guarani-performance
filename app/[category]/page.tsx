@@ -10,6 +10,12 @@ const categories = {
   academy: ['Academy', 'Fundamentos del rendimiento.'],
 } as const;
 
+const academyCourses = [
+  { title: 'Nutrición deportiva', topic: 'NUTRICIÓN', description: 'Conceptos generales para entender su relación con la práctica y el rendimiento.', image: 'academy-course-nutrition' },
+  { title: 'Suplementación: evidencia y seguridad', topic: 'SUPLEMENTACIÓN', description: 'Cómo leer la información disponible y reconocer los límites de una guía educativa.', image: 'academy-course-supplements' },
+  { title: 'Preparación y recuperación', topic: 'DÍA DE ENTRENAMIENTO', description: 'Principios generales para organizar el antes y el después de entrenar o competir.', image: 'academy-course-matchday' },
+];
+
 export function generateStaticParams() { return Object.keys(categories).map((category) => ({ category })); }
 
 export default async function Category({ params }: { params: Promise<{ category: string }> }) {
@@ -18,7 +24,32 @@ export default async function Category({ params }: { params: Promise<{ category:
   if (category === 'padel') return <PadelLanding />;
 
   const [title, description] = categories[category as keyof typeof categories];
-  if (category === 'academy') return <main className="site-shell academy-page"><section><p className="eyebrow">GUARANÍ ACADEMY</p><h1>Aprender también<br/><em>es entrenar.</em></h1><p>Una sección dedicada a fundamentos, criterio y educación para el rendimiento.</p><span className="coming-soon">PRÓXIMAMENTE</span><Link className="button button-outline" href="/">Volver al inicio</Link></section></main>;
+  if (category === 'academy') return (
+    <main className="site-shell academy-page">
+      <section className="academy-hero">
+        <div className="academy-hero-copy">
+          <p className="eyebrow">GUARANÍ ACADEMY</p>
+          <h1>Aprender también<br /><em>es entrenar.</em></h1>
+          <p>Un espacio de cursos y guías para acercarte al entrenamiento, la nutrición y la suplementación con criterio.</p>
+          <span className="coming-soon">CAMPUS EN PREPARACIÓN</span>
+          <Link className="button button-outline" href="/">Volver al inicio</Link>
+        </div>
+        <div className="academy-hero-image" role="img" aria-label="Deportista enfocada durante una sesión de entrenamiento" />
+      </section>
+      <section className="academy-library" aria-labelledby="academy-library-title">
+        <div className="academy-library-heading"><p className="eyebrow">CONTENIDO ACADÉMICO</p><h2 id="academy-library-title">Rutas de<br /><em>aprendizaje.</em></h2><p>Estos temas forman parte de la propuesta académica en desarrollo. El contenido todavía no está disponible.</p></div>
+        <div className="academy-course-grid">
+          {academyCourses.map((course) => (
+            <article className={`academy-course ${course.image}`} key={course.title}>
+              <div className="academy-course-image" role="img" aria-label={`Imagen de ${course.topic.toLowerCase()}`} />
+              <div className="academy-course-copy"><p className="eyebrow">{course.topic}</p><h3>{course.title}</h3><p>{course.description}</p><span>PRÓXIMAMENTE</span></div>
+            </article>
+          ))}
+        </div>
+        <p className="academy-footnote">Contenido educativo general. No reemplaza la orientación individual de profesionales habilitados.</p>
+      </section>
+    </main>
+  );
   return (
     <main className="site-shell category-page">
       <section className={`category-hero category-hero-${category}`}>

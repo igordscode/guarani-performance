@@ -44,8 +44,8 @@ export default function Home() {
 
       <section className="expansion-band">
         <span className="eyebrow">EN DESARROLLO</span>
-        <p>Football</p>
-        <span>Una próxima vertical de Guaraní.</span>
+        <p>Más disciplinas</p>
+        <span>Nuevas propuestas, en preparación.</span>
       </section>
 
       <section className="home-method">
