@@ -2,11 +2,11 @@
 
 ## Estado actual
 
-La integración con Google Tag Manager está implementada. Los IDs confirmados corresponden al sitio oficial, pero la medición permanece apagada en Preview para no mezclar visitas de prueba con la audiencia real. La variable de activación de producción no se ha configurado.
+La integración con Google Tag Manager está implementada. Producción tiene los IDs confirmados y la activación habilitada para el sitio oficial; Preview se mantiene apagado para no mezclar visitas de prueba con la audiencia real. El código necesita estar en el despliegue de `main` para que el dominio cargue la etiqueta.
 
 - `NEXT_PUBLIC_GTM_ID`: `GTM-KPV3J7X9`, configurado para Preview en la branch `codex/website-padel-v2`.
 - Google tag dentro de ese contenedor: Measurement ID `G-8SNFMY6PB3`.
-- `NEXT_PUBLIC_ANALYTICS_ENABLED`: `false` en Preview. Mantener así hasta revisar los tags en Tag Assistant y los requisitos de privacidad aplicables; no configurado en Production.
+- `NEXT_PUBLIC_ANALYTICS_ENABLED`: `false` en Preview y `true` en Production. En producción queda habilitado para el sitio oficial; validar los tags en Tag Assistant y los requisitos de privacidad aplicables.
 
 El flujo GA4 corresponde a `https://guaraniperformance.idsflows.com/` y muestra que todavía no recibió datos. El script público del contenedor referencia el Measurement ID, pero no pude confirmar que cada evento custom tenga su tag GA4 publicado: la cuenta GTM no aparece en la lista de cuentas del usuario durante la revisión. Los IDs son públicos; nunca se debe incluir una clave privada ni datos personales en el dataLayer.
 
