@@ -61,7 +61,7 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
   const text = pt ? {
     eyebrow: 'TREINAMENTO DE PERFORMANCE EM PÁDEL', titleStart: 'O JOGO', titleMiddle: 'COMEÇA', titleEnd: 'ENTRE AS PARTIDAS.',
     lede: 'Prepare seu físico entre as partidas, com uma estrutura de quatro semanas que complementa sua rotina de pádel.', plans: 'CONHEÇA OS PROGRAMAS', method: 'COMO FUNCIONA', audience: 'PARA JOGADORES RECREATIVOS ADULTOS · CONTEÚDO EM REVISÃO',
-    ribbon: ['semanas', 'sessões Program', 'níveis de acompanhamento', 'PRÉ-LANÇAMENTO / SEM COBRANÇA'],
+    ribbon: ['semanas', 'sessões Program', 'níveis de acompanhamento'],
     introKicker: 'O ESPAÇO ENTRE AS PARTIDAS', introTitle: <>VOCÊ JOGA PÁDEL.<br /><em>E COMO TREINA<br />ENTRE AS PARTIDAS?</em></>, intro1: 'A quadra é uma parte do seu jogo. A preparação física pode ajudar a organizar o que você faz entre uma partida e outra, considerando sua rotina, seu tempo e o nível de acompanhamento que escolher.', intro2: 'Guaraní Padel propõe um ciclo de treinamento estruturado para complementar sua prática. Sem promessas de resultados: mais clareza para o seu processo.', journey: 'CONHEÇA O PERCURSO',
     focus: 'A PROPOSTA', bodyTitle: <>O CORPO<br /><em>TAMBÉM JOGA.</em></>, pillars: [['Força','Uma preparação organizada que complementa o trabalho na quadra.'],['Movimento','Deslocamento e controle corporal fazem parte da estrutura prevista.'],['Recuperação','Preparação e recuperação incluídas como material educativo geral.']],
     cycle: 'O CICLO / QUATRO SEMANAS', cycleTitle: <>UM PLANO. QUATRO ETAPAS.<br /><em>SEU RITMO.</em></>, cycleIntro: 'A sequência apresenta a estrutura prevista do ciclo. As orientações completas dependem de revisão profissional antes da entrega.', phaseNames: [['Adaptação','Conheça a estrutura e prepare o ritmo.'],['Força','Uma base para treinar com intenção.'],['Potência e agilidade','A progressão prevista do ciclo.'],['Consolidação','Conclua o ciclo e registre sua experiência.']], cycleFoot: 'ESTRUTURA DO PROGRAMA', cycleDisclaimer: 'A duração indica o ciclo; não garante um resultado físico ou esportivo.',
@@ -101,7 +101,6 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
         <span><b>04</b> {pt ? text!.ribbon[0] : 'semanas'}</span><i />
         <span><b>12</b> {pt ? text!.ribbon[1] : 'sesiones Program'}</span><i />
         <span><b>03</b> {pt ? text!.ribbon[2] : 'niveles de acompañamiento'}</span>
-        <span className="ribbon-aside">{pt ? text!.ribbon[3] : 'PRE-LANZAMIENTO / SIN COBROS'}</span>
       </div>
 
       <section className="padel-intro section-frame" id="metodo">

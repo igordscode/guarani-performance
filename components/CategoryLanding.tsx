@@ -78,7 +78,7 @@ export default function CategoryLanding({ category, locale = 'es-PY' }: { catego
       </section>
       {category === 'gym' && <section className="gym-image-story section-frame">
         <div className="section-kicker"><span>02</span><span>{pt ? 'FORÇA / IMAGEM EDITORIAL' : 'FUERZA / IMAGEN EDITORIAL'}</span></div>
-        <div className="gym-image-story-heading"><h2>{pt ? <>TREINO COM<br /><em>UMA DIREÇÃO.</em></> : <>Entrenamiento<br /><em>con dirección.</em></>}</h2><p>{pt ? 'Cenas ilustrativas para apresentar a vertical. Não representam uma academia própria nem demonstram técnicas ou cargas recomendadas.' : 'Escenas ilustrativas para presentar esta vertical. No representan un gimnasio propio ni demuestran técnicas o cargas recomendadas.'}</p></div>
+        <div className="gym-image-story-heading"><h2>{pt ? <>TREINO COM<br /><em>UMA DIREÇÃO.</em></> : <>Entrenamiento<br /><em>con dirección.</em></>}</h2></div>
         <div className="gym-image-grid">
           <figure><Image data-asset-id={damAssets.gym.strength.id} src={damAssets.gym.strength.src} alt={pt ? 'Disco sendo colocado em uma barra, cena ilustrativa' : 'Disco colocado en una barra, escena ilustrativa'} fill sizes="(max-width: 720px) 100vw, 66vw" /><figcaption>{pt ? 'FORÇA / CENA ILUSTRATIVA' : 'FUERZA / ESCENA ILUSTRATIVA'}</figcaption></figure>
           <figure><Image data-asset-id={damAssets.gym.upperLower.id} src={damAssets.gym.upperLower.src} alt={pt ? 'Atleta treinando com halter, imagem editorial sem instrução técnica' : 'Atleta entrenando con mancuerna, imagen editorial sin instrucción técnica'} fill sizes="(max-width: 720px) 100vw, 34vw" /><figcaption>GYM / UPPER LOWER</figcaption></figure>
