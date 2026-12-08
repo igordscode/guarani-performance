@@ -105,6 +105,7 @@ html{scroll-padding-top:100px;scroll-behavior:smooth}body{background:var(--carbo
 .vertical-padel .vertical-photo{background-image:var(--vertical-image);background-position:center}
 .vertical-gym .vertical-photo{background-image:var(--vertical-image);background-position:center}
 .vertical-combat .vertical-photo{background-image:var(--vertical-image);background-position:center}
+.vertical-academy .vertical-photo{background-image:var(--vertical-image);background-position:right center}
 .vertical-card:hover .vertical-photo{transform:scale(1.03)}
 .vertical-status{top:auto;right:auto;bottom:117px;left:26px;color:var(--gold)}
 .vertical-card h3{z-index:1;font-size:50px}
@@ -144,7 +145,8 @@ html{scroll-padding-top:100px;scroll-behavior:smooth}body{background:var(--carbo
 .vertical-card{min-height:clamp(340px,34vw,500px);padding:30px;background:#101510}
 .vertical-card:before{z-index:1;background:linear-gradient(0deg,#080b08f0 0%,#080b0880 36%,#080b0820 100%)}
 .vertical-photo{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;transition:transform .55s ease}
-.vertical-padel .vertical-photo,.vertical-gym .vertical-photo,.vertical-combat .vertical-photo,.vertical-academy .vertical-photo{background-image:var(--vertical-image);background-position:center}
+.vertical-padel .vertical-photo,.vertical-gym .vertical-photo,.vertical-combat .vertical-photo{background-image:var(--vertical-image);background-position:center}
+.vertical-academy .vertical-photo{background-image:var(--vertical-image);background-position:right center}
 .vertical-card:hover .vertical-photo{transform:scale(1.035)}
 .vertical-card .vertical-status{top:26px;right:28px;bottom:auto;left:auto;z-index:2;padding:7px 9px;background:#080b08a8;color:var(--gold);font-size:9px;letter-spacing:.13em}
 .vertical-card h3,.vertical-card p{position:relative;z-index:2}
@@ -238,3 +240,9 @@ html{scroll-padding-top:100px;scroll-behavior:smooth}body{background:var(--carbo
 .combat-preparation-image{min-height:clamp(260px,36vw,460px);margin-top:18px}
 .combat-preparation-image img{object-position:center 43%}
 @media(max-width:760px){.padel-between-feature{grid-template-columns:1fr;gap:26px}.padel-between-copy{max-width:none}.padel-between-copy h2{font-size:clamp(44px,12vw,68px)}.padel-between-image{min-height:340px;margin-inline:-18px}.gym-image-story-heading{grid-template-columns:1fr;gap:12px}.gym-image-grid{grid-template-columns:1fr}.gym-image-grid figure{min-height:290px}.combat-preparation-image{min-height:300px;margin-inline:-18px}}
+
+/* Owner-selected GPL-DAM V2 product concept: background only, preserving hero layout. */
+.product-hero-padel-program{position:relative;isolation:isolate;overflow:hidden;background:#09271f}
+.product-hero-padel-program:before{position:absolute;inset:0 0 0 auto;z-index:0;width:min(56%,700px);content:"";background-image:linear-gradient(90deg,#09271f 0%,rgba(9,39,31,.18) 45%,rgba(9,39,31,0) 100%),var(--product-image);background-repeat:no-repeat;background-position:center,right center;background-size:100% 100%,auto 75%}
+.product-hero-padel-program>*{position:relative;z-index:1}
+@media(max-width:640px){.product-hero-padel-program:before{inset:auto 0 0;width:100%;height:58%;background-image:linear-gradient(180deg,#09271f 0%,rgba(9,39,31,.16) 100%),var(--product-image);background-position:center,right bottom;background-size:100% 100%,auto 100%}}

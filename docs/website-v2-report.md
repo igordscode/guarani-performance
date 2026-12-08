@@ -46,7 +46,19 @@ La fuente de verdad sigue siendo el Asset Registry acumulativo en Notion, con su
 | GPL-DAM-004 | Curso de suplementación de Academy | Primary; la escena no acredita producto, dosis ni evidencia científica |
 | GPL-DAM-015 | Curso de preparación y recuperación de Academy | Complementary; escena editorial, no instrucción de foam roller |
 
-No se integraron activos `Needs Refinement` ni se reutilizó la galería como imagen de producción. Las 16 derivaciones WebP pesan 1.389.366 bytes en conjunto; sus originales locales correspondientes suman 23.800.714 bytes, una reducción de alrededor del 94% para estos recursos visuales. Se conservaron las dimensiones originales hasta 2.048 px de ancho. Typecheck y build de Next.js correctos; el build estático generó las 37 rutas del sitio.
+En la integración GPL-DAM v1.1 inicial no se integraron activos `Needs Refinement` ni se reutilizó la galería como imagen de producción. Sus 16 derivaciones WebP pesan 1.389.366 bytes en conjunto; sus originales locales correspondientes suman 23.800.714 bytes, una reducción de alrededor del 94% para esos recursos visuales. Se conservaron las dimensiones originales hasta 2.048 px de ancho. Typecheck y build de Next.js correctos; el build estático generó las 37 rutas del sitio.
+
+## Website Visual Asset Map — adenda selectiva GPL-DAM V2
+
+Aplicación limitada a los tres recursos seleccionados por Igor. Las demás fotografías, heroes, textos, layout, CTAs y ofertas permanecen sin cambios.
+
+| Asset ID | Única ubicación | Tratamiento y comprobación |
+| --- | --- | --- |
+| GPL-DAM-009 V2 | Hero de `/programas/padel-program` | Mockup conceptual de la propuesta digital. Los nombres START, TRAIN, MOVE, RECOVER y TRACK corresponden respectivamente al manual, calendario, fichas, guía de preparación/recuperación y registro de los PDFs v0.4 en `C:\\Users\\TestP\\IFBB\\Guarani_Padel_v0.4\\PDF`. `06_Revision_y_prontitud.pdf` es un registro interno de revisión profesional, no una entrega de atleta, y por eso no aparece. La imagen no debe interpretarse como libros físicos incluidos. La contratación sigue desactivada y todos los PDFs continúan marcados como borrador para revisión profesional. |
+| GPL-DAM-006 V2 | Tarjeta Academy de la Homepage | Reemplaza únicamente la imagen de esa tarjeta. Incluye atlas anatómico, tablet con silueta, material de notas y raqueta. El emblema de la raqueta es visualmente compatible con el símbolo oficial de alas; a este tamaño no es posible afirmar coincidencia pixel a pixel. Notas y diagramas son cenográficos: la tarjeta no los presenta como clase, método propio ni contenido final. |
+| GPL-DAM-005 V2 | Tarjeta “Suplementación: evidencia y seguridad” en Academy | Recipiente sin marca, agua, dosificador y cuaderno. Los trazos del cuaderno son cenográficos, no evidencia ni recomendación. No se cambió el copy ni se sugiere producto o dosis. |
+
+Los tres originales fueron contrastados por SHA-256 con las entradas GPL-DAM-009 V2, 006 V2 y 005 V2 del Registry y permanecen intactos. Solo se generaron derivados WebP a las dimensiones originales: 009 V2 (89.966 bytes), 006 V2 (70.954 bytes) y 005 V2 (57.090 bytes). La implementación está mapeada en `lib/dam-assets.ts`. Se conserva el estado editorial preexistente del Registry y se documenta esta selección y sus límites de uso.
 
 ## Alcance y límites
 

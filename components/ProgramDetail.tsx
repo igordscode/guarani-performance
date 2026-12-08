@@ -4,6 +4,8 @@ import { products, priceLabel } from '../lib/catalog';
 import { commerce } from '../lib/commerce';
 import { programWhatsAppLink } from '../lib/whatsapp';
 import { isOnboardingSlug } from '../lib/onboarding';
+import type { CSSProperties } from 'react';
+import { damAssets } from '../lib/dam-assets';
 
 type Locale = 'es-PY' | 'pt-BR';
 const copy: Record<string, { audience: string; format: string; topics: string[]; audiencePt: string; formatPt: string; topicsPt: string[] }> = {
@@ -24,6 +26,7 @@ export default function ProgramDetail({ slug, locale = 'es-PY' }: { slug: string
   const details = copy[slug];
   if (!details) notFound();
   const offer = commerce(product.slug);
+  const isPadelProgram = product.slug === 'padel-program';
   const categoryName = product.category === 'gym' ? (pt ? 'Gym' : 'Gym') : product.category === 'academy' ? 'Academy' : 'Padel';
   const contactUrl = programWhatsAppLink(product.name, priceLabel(product, locale), categoryName, locale);
   const productDescriptionPt: Record<string, string> = {
@@ -37,7 +40,7 @@ export default function ProgramDetail({ slug, locale = 'es-PY' }: { slug: string
     'match-day':'Preparação e recuperação para o dia da partida.',
   };
   return <main>
-    <section className="hero product-hero"><p className="eyebrow">{pt ? (product.category === 'padel' ? 'PÁDEL' : product.category.toUpperCase()) : product.category.toUpperCase()} / PROGRAMA</p><h1>{product.name}</h1><p>{pt ? productDescriptionPt[product.slug] : product.description}</p><span className="format">{pt ? details.formatPt : details.format}</span></section>
+    <section className={`hero product-hero${isPadelProgram ? ' product-hero-padel-program' : ''}`} data-asset-id={isPadelProgram ? damAssets.padel.productPresentation.id : undefined} style={isPadelProgram ? { '--product-image': `url('${damAssets.padel.productPresentation.src}')` } as CSSProperties : undefined}><p className="eyebrow">{pt ? (product.category === 'padel' ? 'PÁDEL' : product.category.toUpperCase()) : product.category.toUpperCase()} / PROGRAMA</p><h1>{product.name}</h1><p>{pt ? productDescriptionPt[product.slug] : product.description}</p><span className="format">{pt ? details.formatPt : details.format}</span></section>
     <section className="section product-layout"><article><p className="eyebrow">01 / {pt ? 'O PROGRAMA' : 'EL PROGRAMA'}</p><h2>{pt ? 'Treinamento com intenção.' : 'Entrenamiento con intención.'}</h2><p>{pt ? details.audiencePt : details.audience}</p><h3>{pt ? 'Conteúdo previsto' : 'Contenido previsto'}</h3><ul className="feature-list">{(pt ? details.topicsPt : details.topics).map((topic) => <li key={topic}>{topic}</li>)}</ul><p>{pt ? 'O conteúdo depende de revisão antes da publicação. Os materiais educativos não substituem uma avaliação profissional nem uma prescrição individual.' : 'El contenido está sujeto a revisión antes de su publicación. Los materiales educativos no sustituyen una evaluación profesional ni una prescripción individual.'}</p></article>
       <aside className="purchase-panel"><p className="eyebrow">{pt ? 'DISPONIBILIDADE' : 'DISPONIBILIDAD'}</p><h3>{priceLabel(product, locale)}</h3><p>{pt ? details.formatPt : details.format}</p>{offer.checkout && <a className="cta" data-commerce-event="checkout_click" data-product={product.slug} href={offer.checkout}>{pt ? 'Comprar online' : 'Comprar online'}</a>}<a className="button button-whatsapp" data-commerce-event="whatsapp_click" data-product={product.slug} href={contactUrl} target="_blank" rel="noreferrer">{pt ? 'Consultar pelo WhatsApp' : 'Consultar por WhatsApp'}</a>{!offer.available && <p>{pt ? 'Em preparação. O link abre uma consulta de disponibilidade; a contratação e a cobrança online ainda não estão habilitadas.' : 'En preparación. El enlace abre una consulta de disponibilidad; la compra y el cobro online todavía no están habilitados.'}</p>}{isOnboardingSlug(product.slug) && <p><Link href={`${pt ? '/pt-br' : ''}/experiencia/${product.slug}`}>{pt ? 'Veja como funciona a experiência' : 'Ver cómo funciona la experiencia'}</Link></p>}<Link href={`${pt ? '/pt-br' : ''}/${product.category}`}>{pt ? 'Explorar outros programas' : 'Explorar otros programas'}</Link></aside>
     </section>
