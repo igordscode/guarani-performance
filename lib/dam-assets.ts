@@ -26,7 +26,8 @@ export const damAssets = {
     preparation: { id: 'GPL-DAM-020', src: '/images/GPL-DAM-020_combat-hand-wraps.webp' },
   },
   academy: {
-    hero: { id: 'GPL-DAM-001', src: '/images/GPL-DAM-001_academy-recovery-mobility.webp' },
+    hero: { id: 'GPL-DAM-025', src: '/images/GPL-DAM-025_academy-study-hero.webp' },
+    heroMobility: { id: 'GPL-DAM-001', src: '/images/GPL-DAM-001_academy-recovery-mobility.webp' },
     nutrition: { id: 'GPL-DAM-002', src: '/images/GPL-DAM-002_academy-nutrition-food-flatlay.webp' },
     supplements: { id: 'GPL-DAM-005 V2', src: '/images/GPL-DAM-005_v2_academy-supplements-research.webp' },
     recovery: { id: 'GPL-DAM-015', src: '/images/GPL-DAM-015_academy-recovery-foam-roller.webp' },

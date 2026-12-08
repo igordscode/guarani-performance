@@ -66,3 +66,11 @@ Los tres originales fueron contrastados por SHA-256 con las entradas GPL-DAM-009
 - Compra y cobro web permanecen deshabilitados.
 - El contenido de entrenamiento sigue sujeto a revisión profesional antes de abrir inscripciones.
 - Las fotografías podrán renovarse en una etapa posterior con los nuevos materiales visuales.
+
+## Academy hero — actualización selectiva GPL-DAM (07/12/2026)
+
+Se creó el registro GPL-DAM-025 para la fotografía `Athlete_studying_sports_anatomy_…_1c1b35a5.jpg` (1376×768, JPEG, 877.079 bytes; SHA-256 `F0EF814FE0086571891942E42C92216D96949C981E71BE4685645AA0EF387CA7`). El original permanece intacto en Downloads y también fue adjuntado al Asset Registry de Notion. Su derivado WebP `GPL-DAM-025_academy-study-hero.webp` conserva las dimensiones originales y pesa 59.168 bytes.
+
+El mapa de implementación asigna GPL-DAM-025 exclusivamente a `/academy`. La versión `/pt-br/academy` mantiene GPL-DAM-001 y su fotografía anterior. El encuadre `background-position: 52% center` fue revisado en el viewport desktop predeterminado y a 390×844: se mantienen visibles el rostro, ambas manos y el libro abierto, sin alterar el layout, copy, CTAs, tarjetas o cualquier otra fotografía. La aprobación visual del propietario sigue pendiente; por eso este uso aún no figura como LOCKED ni fue enviado a producción.
+
+La segunda fotografía, `Man_studying_sports_anatomy_book_921bec54.jpg` (1376×768, JPEG, 762.489 bytes; SHA-256 `EF50349F5F9C1DDB229A440B9FBE9BDD87C6FD0FC7F505EFFB86A454686E3238`), queda en Notion como GPL-DAM-026, estado Complementary / AVAILABLE. No se genera derivado web ni se asigna a un componente.

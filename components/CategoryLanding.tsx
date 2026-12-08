@@ -36,7 +36,7 @@ export default function CategoryLanding({ category, locale = 'es-PY' }: { catego
           <Link className="button button-outline" href={pt ? '/pt-br' : '/'}>{pt ? 'INÍCIO' : 'Volver al inicio'}</Link>
         </div>
       </div>
-      <div className="academy-hero-image" role="img" aria-label={pt ? 'Atleta fazendo mobilidade, em uma cena ilustrativa' : 'Deportista realizando movilidad, en una escena ilustrativa'} data-asset-id={damAssets.academy.hero.id} style={{ '--academy-hero-image': `url('${damAssets.academy.hero.src}')` } as CSSProperties} />
+      <div className={`academy-hero-image${pt ? '' : ' academy-hero-image-study'}`} role="img" aria-label={pt ? 'Atleta fazendo mobilidade, em uma cena ilustrativa' : 'Atleta estudiando anatomía deportiva y tomando notas; escena editorial ilustrativa'} data-asset-id={pt ? damAssets.academy.heroMobility.id : damAssets.academy.hero.id} style={{ '--academy-hero-image': `url('${pt ? damAssets.academy.heroMobility.src : damAssets.academy.hero.src}')` } as CSSProperties} />
     </section>
     <section className="academy-library" aria-labelledby="academy-library-title">
       <div className="academy-library-heading"><p className="eyebrow">{pt ? 'CONTEÚDO ACADÊMICO' : 'CONTENIDO ACADÉMICO'}</p><h2 id="academy-library-title">{pt ? <>TRILHAS DE<br /><em>APRENDIZADO.</em></> : <>Rutas de<br /><em>aprendizaje.</em></>}</h2><p>{pt ? 'Estes temas fazem parte da proposta acadêmica em desenvolvimento. O conteúdo ainda não está disponível.' : 'Estos temas forman parte de la propuesta académica en desarrollo. El contenido todavía no está disponible.'}</p></div>
