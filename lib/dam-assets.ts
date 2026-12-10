@@ -5,7 +5,7 @@
  */
 export const damAssets = {
   home: {
-    hero: { id: 'GPL-DAM-013', src: '/images/GPL-DAM-013_padel-action-green-court.webp' },
+    hero: { id: 'GPL-DAM-027', src: '/images/GPL-DAM-027_home-performance-arena.webp' },
     padel: { id: 'GPL-DAM-022', src: '/images/GPL-DAM-022_padel-racket-balls.webp' },
     gym: { id: 'GPL-DAM-019', src: '/images/GPL-DAM-019_gym-dumbbell-rack.webp' },
     combat: { id: 'GPL-DAM-021', src: '/images/GPL-DAM-021_combat-gloves-bench.webp' },

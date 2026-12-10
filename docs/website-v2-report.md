@@ -78,3 +78,7 @@ La segunda fotografía, `Man_studying_sports_anatomy_book_921bec54.jpg` (1376×7
 ## Copy — Gym e faixa de Padel (07/12/2026)
 
 Retiradas as frases de ressalva editorial do cabeçalho de imagens do Gym em espanhol e português, e a faixa “PRE-LANZAMIENTO / SIN COBROS” (PT: “PRÉ-LANÇAMENTO / SEM COBRANÇA”) da faixa-resumo do Padel. Nenhuma oferta, CTA, preço ou recurso comercial foi habilitado ou alterado.
+
+## Homepage hero — GPL-DAM-027
+
+A imagem fornecida Guaraní Performance Arena Collage.png foi registrada como GPL-DAM-027 (1672×941 PNG; SHA-256 644206bb3c35dfe3de36fbeab388530e76c0818f42ff21589b7a4e17a76ab44). O derivado GPL-DAM-027_home-performance-arena.webp preserva as dimensões e pesa 86.842 bytes. Aplicação exclusiva no hero da Homepage, com enquadramento à direita para acomodar o foco das modalidades; alt text e legenda agora descrevem a composição multivertical. Nenhuma outra imagem foi substituída. O asset é editorial e não deve ser interpretado como prova de instalações, atletas contratados ou resultados.
