@@ -92,7 +92,7 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
             <a className="button button-gold" href="#planes" data-commerce-event="cta_click" data-analytics-cta="padel_plans_hero">{pt ? text!.plans : 'Conocé los programas'}</a>
             <a className="text-link" href="#metodo">{pt ? text!.method : 'Cómo funciona'}</a>
           </div>
-          <p className="hero-small-note">{pt ? text!.audience : 'PARA JUGADORES RECREATIVOS ADULTOS · CONTENIDO EN REVISIÓN'}</p>
+          <p className="hero-small-note">{programCheckout ? (pt ? 'PARA JOGADORES RECREATIVOS ADULTOS · PROGRAM DISPONÍVEL' : 'PARA JUGADORES RECREATIVOS ADULTOS · PROGRAM DISPONIBLE') : pt ? text!.audience : 'PARA JUGADORES RECREATIVOS ADULTOS · CONTENIDO EN REVISIÓN'}</p>
         </div>
         <div className="padel-hero-visual">
           <Image data-asset-id={damAssets.padel.hero.id} src={damAssets.padel.hero.src} alt={pt ? 'Jogador durante uma partida de pádel em uma quadra coberta' : 'Jugador durante un partido de pádel en una cancha cubierta'} fill priority sizes="(max-width: 800px) 100vw, 54vw" />
@@ -134,7 +134,7 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
 
       <section className="cycle-section section-frame" id="recorrido">
         <div className="section-kicker"><span>02</span><span>{pt ? text!.cycle : 'EL CICLO / CUATRO SEMANAS'}</span></div>
-        <div className="cycle-heading"><h2>{pt ? text!.cycleTitle : <>Un plan. Cuatro etapas.<br /><em>Tu ritmo.</em></>}</h2><p>{pt ? text!.cycleIntro : 'La secuencia presenta la estructura prevista del ciclo. Las orientaciones completas están sujetas a revisión profesional antes de su entrega.'}</p></div>
+        <div className="cycle-heading"><h2>{pt ? text!.cycleTitle : <>Un plan. Cuatro etapas.<br /><em>Tu ritmo.</em></>}</h2><p>{programCheckout ? (pt ? 'A sequência apresenta a estrutura do ciclo. As orientações completas chegam com o material do programa.' : 'La secuencia presenta la estructura del ciclo. Las orientaciones completas llegan con el material del programa.') : pt ? text!.cycleIntro : 'La secuencia presenta la estructura prevista del ciclo. Las orientaciones completas están sujetas a revisión profesional antes de su entrega.'}</p></div>
         <div className="cycle-rail">
           {phasesToShow.map((phase) => <article className="cycle-step" key={phase.week}><span className="cycle-week">{pt ? 'SEMANA' : 'SEMANA'} {phase.week}</span><h3>{phase.title}</h3><p>{phase.note}</p></article>)}
         </div>
@@ -185,7 +185,7 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
 
       <section className="professional-section section-frame">
         <div className="section-kicker"><span>06</span><span>{pt ? text!.professionalKicker : 'SOBRE LA PROPUESTA'}</span></div>
-        <div className="professional-layout"><div><p className="eyebrow">GUARANÍ PERFORMANCE LAB</p><h2>{pt ? text!.professionalTitle : <>Una propuesta<br /><em>con criterio.</em></>}</h2></div><div><p>{pt ? text!.professionalText1 : 'Cada propuesta de Guaraní comunica con claridad su alcance y disponibilidad. Este programa está en preparación y se presentará una vez completadas las revisiones profesionales y operativas previstas.'}</p><p>{pt ? text!.professionalText2 : 'El contenido no ofrece atención clínica, tratamiento de lesiones ni planes nutricionales individuales.'}</p></div></div>
+        <div className="professional-layout"><div><p className="eyebrow">GUARANÍ PERFORMANCE LAB</p><h2>{pt ? text!.professionalTitle : <>Una propuesta<br /><em>con criterio.</em></>}</h2></div><div><p>{programCheckout ? (pt ? 'Cada proposta da Guaraní apresenta seu escopo e sua disponibilidade com clareza. O Program já está disponível; Personalized e Coaching são combinados pelo WhatsApp conforme disponibilidade.' : 'Cada propuesta de Guaraní comunica con claridad su alcance y disponibilidad. Program ya está disponible; Personalized y Coaching se coordinan por WhatsApp según disponibilidad.') : pt ? text!.professionalText1 : 'Cada propuesta de Guaraní comunica con claridad su alcance y disponibilidad. Este programa está en preparación y se presentará una vez completadas las revisiones profesionales y operativas previstas.'}</p><p>{pt ? text!.professionalText2 : 'El contenido no ofrece atención clínica, tratamiento de lesiones ni planes nutricionales individuales.'}</p></div></div>
       </section>
 
       <section className="faq-section section-frame" id="preguntas">
@@ -193,9 +193,10 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
       </section>
 
       <section className="interest-section" id="interes">
-        <p className="eyebrow">{pt ? text!.interestLabel : 'GUARANÍ PADEL / EN PREPARACIÓN'}</p><h2>{pt ? text!.interestTitle : <>Tu próximo nivel<br /><em>empieza fuera<br />de la cancha.</em></>}</h2>
-        <p>{pt ? text!.interestText : 'Estamos completando la revisión profesional, técnica y operativa. Si querés recibir novedades o consultar cuándo se habilita, escribinos por WhatsApp. El sitio no guarda tus datos ni procesa pagos.'}</p>
-        <a className="button button-light" href={verticalInterestLink('Padel', undefined, pt ? 'pt-BR' : 'es-PY')} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-category="padel">{pt ? text!.interestCta : 'Quiero recibir novedades'}</a>
+        <p className="eyebrow">{programCheckout ? (pt ? 'GUARANÍ PADEL / ENTRE PARTIDAS' : 'GUARANÍ PADEL / ENTRE PARTIDOS') : pt ? text!.interestLabel : 'GUARANÍ PADEL / EN PREPARACIÓN'}</p><h2>{pt ? text!.interestTitle : <>Tu próximo nivel<br /><em>empieza fuera<br />de la cancha.</em></>}</h2>
+        <p>{programCheckout ? (pt ? 'Comece hoje com o Program: o pagamento é feito no checkout seguro da Hotmart e o acesso chega por e-mail. Se tiver dúvidas, fale conosco pelo WhatsApp.' : 'Empezá hoy con Program: el pago se hace en el checkout seguro de Hotmart y el acceso llega por correo. Si tenés dudas, escribinos por WhatsApp.') : pt ? text!.interestText : 'Estamos completando la revisión profesional, técnica y operativa. Si querés recibir novedades o consultar cuándo se habilita, escribinos por WhatsApp. El sitio no guarda tus datos ni procesa pagos.'}</p>
+        {programCheckout && <a className="button button-gold" href={programCheckout} data-commerce-event="checkout_click" data-product="padel-program">{pt ? 'COMPRAR PROGRAM' : 'Comprar Program'}</a>}
+        <a className="button button-light" href={verticalInterestLink('Padel', undefined, pt ? 'pt-BR' : 'es-PY')} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-category="padel">{programCheckout ? (pt ? 'DÚVIDAS NO WHATSAPP' : 'Consultas por WhatsApp') : pt ? text!.interestCta : 'Quiero recibir novedades'}</a>
         <span className="interest-signoff">{pt ? 'SEU POTENCIAL. EM EVOLUÇÃO.' : 'TU POTENCIAL. EN EVOLUCIÓN.'}</span>
       </section>
     </main>
