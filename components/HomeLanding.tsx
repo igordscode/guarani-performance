@@ -21,11 +21,8 @@ export default function HomeLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | '
             <Link className="button button-gold" href={`${pt ? '/pt-br' : ''}/padel`} data-commerce-event="cta_click" data-analytics-cta="home_padel_hero">{pt ? 'Conheça Guaraní Pádel' : 'Descubrí Guaraní Padel'}</Link>
             <a className="text-link" href="#verticales">{pt ? 'Conheça as modalidades' : 'Conocé las verticales'}</a>
           </div>
-          <div className="home-signature"><span>ENTRENAMIENTO</span><span>CIENCIA</span><span>RENDIMIENTO</span></div>
         </div>
-        <div className="home-hero-image" role="img" aria-label={pt ? 'Composição editorial da Guaraní com cenas de força, combate, estudo e pádel' : 'Composición editorial de Guaraní con escenas de fuerza, combate, estudio y pádel'} data-asset-id={damAssets.home.hero.id} style={{ '--home-image': `url('${damAssets.home.hero.src}')` } as CSSProperties}>
-          <div className="image-caption"><span>GUARANÍ PERFORMANCE LAB</span><span>{pt ? 'TREINAMENTO · CIÊNCIA · DESEMPENHO' : 'ENTRENAMIENTO · CIENCIA · RENDIMIENTO'}</span></div>
-        </div>
+        <div className="home-hero-image" role="img" aria-label={pt ? 'Composição editorial da Guaraní com cenas de força, combate, estudo e pádel' : 'Composición editorial de Guaraní con escenas de fuerza, combate, estudio y pádel'} data-asset-id={damAssets.home.hero.id} style={{ '--home-image': `url('${damAssets.home.hero.src}')` } as CSSProperties} />
       </section>
 
       <section className="brand-statement" id="verticales">
