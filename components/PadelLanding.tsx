@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ProgramSelector from './ProgramSelector';
 import { programWhatsAppLink, verticalInterestLink } from '../lib/whatsapp';
 import { damAssets } from '../lib/dam-assets';
+import { commerce } from '../lib/commerce';
 
 const phases = [
   { week: '01', title: 'Adaptación', note: 'Conocé la estructura y prepará el ritmo.' },
@@ -74,7 +75,12 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
   } : null;
   const phasesToShow = pt ? phases.map((phase, index) => ({ ...phase, title: text!.phaseNames[index][0], note: text!.phaseNames[index][1] })) : phases;
   const offersToShow = pt ? offers.map((offer, index) => ({ ...offer, intro: text!.offerIntros[index], items: text!.offerItems[index], note: text!.offerNotes[index] })) : offers;
-  const faqList = pt ? text!.faq : faqs;
+  const programCheckout = commerce('padel-program').checkout;
+  const liveFaq: [string, string] = pt
+    ? ['Posso começar hoje ou pagar agora?', 'Sim, no plano Program: o pagamento é feito no checkout seguro da Hotmart e o acesso aos materiais chega por e-mail. Personalized e Coaching são contratados pelo WhatsApp.']
+    : ['¿Puedo empezar hoy o pagar ahora?', 'Sí, en el plan Program: el pago se hace en el checkout seguro de Hotmart y el acceso a los materiales llega por correo. Personalized y Coaching se contratan por WhatsApp.'];
+  const baseFaq = pt ? text!.faq : faqs;
+  const faqList = programCheckout ? baseFaq.map((item) => (item[0] === liveFaq[0] ? liveFaq : item)) : baseFaq;
   return (
     <main className="site-shell padel-page">
       <section className="padel-hero">
@@ -137,7 +143,7 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
 
       <section className="deliverables-section">
         <div className="section-frame deliverables-layout">
-          <div className="deliverables-intro"><div className="section-kicker"><span>03</span><span>{pt ? text!.material : 'EL MATERIAL PREVISTO'}</span></div><h2>{pt ? text!.materialTitle : <>Una guía para<br /><em>cada paso.</em></>}</h2><p>{pt ? text!.materialIntro : 'El paquete combina planificación, referencias de ejercicio y registro del proceso. Los materiales siguen en revisión y todavía no están disponibles para compra.'}</p></div>
+          <div className="deliverables-intro"><div className="section-kicker"><span>03</span><span>{pt ? text!.material : 'EL MATERIAL PREVISTO'}</span></div><h2>{pt ? text!.materialTitle : <>Una guía para<br /><em>cada paso.</em></>}</h2><p>{programCheckout ? (pt ? 'O pacote reúne planejamento, referências de exercícios e registro do processo. No Program, o acesso chega por e-mail logo após a compra.' : 'El paquete combina planificación, referencias de ejercicio y registro del proceso. En Program, el acceso llega por correo apenas se confirma la compra.') : (pt ? text!.materialIntro : 'El paquete combina planificación, referencias de ejercicio y registro del proceso. Los materiales siguen en revisión y todavía no están disponibles para compra.')}</p></div>
           <div className="deliverable-list">
             {(['START','TRAIN','MOVE','RECOVER','TRACK']).map((label,index)=><div key={label}><span>{label}</span><strong>{pt ? text!.deliverables[index][0] : ['Guía del atleta','Plan de cuatro semanas','Biblioteca de ejercicios','Preparación y recuperación','Registro de entrenamiento'][index]}</strong><small>{pt ? text!.deliverables[index][1] : ['Orientación para entender el ciclo.','Doce sesiones para Program.','Fichas previstas para el programa.','Información general, no prescripción individual.','Un espacio para anotar tu experiencia.'][index]}</small><b>0{index+1}</b></div>)}
           </div>
@@ -146,7 +152,7 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
 
       <section className="offer-section section-frame" id="planes">
         <div className="section-kicker"><span>04</span><span>{pt ? text!.offersTitle : 'TRES FORMAS DE ACOMPAÑARTE'}</span></div>
-        <div className="offer-heading"><h2>{pt ? text!.offersHeading : <>Elegí cómo<br /><em>evolucionar.</em></>}</h2><p>{pt ? text!.offersIntro : 'Los precios están aprobados para una prueba comercial futura. La compra sigue deshabilitada hasta completar los controles correspondientes.'}</p></div>
+        <div className="offer-heading"><h2>{pt ? text!.offersHeading : <>Elegí cómo<br /><em>evolucionar.</em></>}</h2><p>{programCheckout ? (pt ? 'O Program pode ser comprado agora pelo checkout da Hotmart. Personalized e Coaching são contratados pelo WhatsApp.' : 'Program se compra ahora por el checkout de Hotmart. Personalized y Coaching se contratan por WhatsApp.') : (pt ? text!.offersIntro : 'Los precios están aprobados para una prueba comercial futura. La compra sigue deshabilitada hasta completar los controles correspondientes.')}</p></div>
         <div className="offer-grid">
           {offersToShow.map((offer) => (
             <article className={`offer-card${offer.featured ? ' offer-card-featured' : ''}`} key={offer.slug}>
@@ -157,13 +163,19 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
               <ul>{offer.items.map((item) => <li key={item}>{item}</li>)}</ul>
               <p className="offer-note">{offer.note}</p>
               <div className="offer-actions">
-                <Link className={offer.featured ? 'button button-gold' : 'button button-outline'} href={`${pt ? '/pt-br' : ''}/programas/${offer.slug}`} data-commerce-event="offer_select" data-product={offer.slug}>{pt ? text!.format : 'Ver formato'}</Link>
-                <a className="button button-whatsapp" href={programWhatsAppLink(offer.name, `${offer.price} ${pt ? offer.period.replace('/ mes','/ mês') : offer.period}`, 'Padel', pt ? 'pt-BR' : 'es-PY')} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-product={offer.slug}>{pt ? text!.buy : 'Comprar por WhatsApp'}</a>
+                {offer.slug === 'padel-program' && programCheckout ? <>
+                <a className="button button-gold" href={programCheckout} data-commerce-event="checkout_click" data-product={offer.slug}>{pt ? 'COMPRAR AGORA' : 'Comprar ahora'}</a>
+                <a className="button button-outline" href={programWhatsAppLink(offer.name, `${offer.price} ${pt ? offer.period.replace('/ mes','/ mês') : offer.period}`, 'Padel', pt ? 'pt-BR' : 'es-PY')} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-product={offer.slug}>{pt ? 'DÚVIDAS NO WHATSAPP' : 'Consultas por WhatsApp'}</a>
+                <Link className="text-link" href={`${pt ? '/pt-br' : ''}/programas/${offer.slug}`} data-commerce-event="offer_select" data-product={offer.slug}>{pt ? text!.format : 'Ver formato'}</Link>
+                </> : <>
+                  <Link className={offer.featured ? 'button button-gold' : 'button button-outline'} href={`${pt ? '/pt-br' : ''}/programas/${offer.slug}`} data-commerce-event="offer_select" data-product={offer.slug}>{pt ? text!.format : 'Ver formato'}</Link>
+                  <a className="button button-whatsapp" href={programWhatsAppLink(offer.name, `${offer.price} ${pt ? offer.period.replace('/ mes','/ mês') : offer.period}`, 'Padel', pt ? 'pt-BR' : 'es-PY')} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-product={offer.slug}>{pt ? text!.buy : 'Comprar por WhatsApp'}</a>
+                </>}
               </div>
             </article>
           ))}
         </div>
-        <p className="offer-caption">{pt ? text!.offerCaption : 'Gs. = guaraníes paraguayos. El botón abre WhatsApp con el plan elegido para consultar los próximos pasos. Los precios pueden revisarse y todavía no hay cobros activos.'}</p>
+        <p className="offer-caption">{programCheckout ? (pt ? 'Gs. = guaranis paraguaios. Program: pagamento pela Hotmart, que pode exibir o valor convertido na moeda do seu cartão. Personalized e Coaching: o botão abre o WhatsApp com o plano escolhido.' : 'Gs. = guaraníes paraguayos. Program: pago por Hotmart, que puede mostrar el valor convertido a la moneda de tu tarjeta. Personalized y Coaching: el botón abre WhatsApp con el plan elegido.') : (pt ? text!.offerCaption : 'Gs. = guaraníes paraguayos. El botón abre WhatsApp con el plan elegido para consultar los próximos pasos. Los precios pueden revisarse y todavía no hay cobros activos.')}</p>
       </section>
 
       <section className="selector-section">
