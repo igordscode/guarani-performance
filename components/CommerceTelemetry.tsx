@@ -2,6 +2,7 @@
 import {useEffect,useRef} from 'react';
 import {usePathname} from 'next/navigation';
 import {products} from '../lib/catalog';
+import {metaTrack} from '../lib/meta-pixel';
 const slugs=new Set<string>(products.map(p=>p.slug));
 const categories=new Set(['padel','gym','combat','academy']);
 const gtmId=process.env.NEXT_PUBLIC_GTM_ID;
@@ -30,6 +31,10 @@ export function trackCommerce(event:EventName,context:Context={}){
   if(item&&(event==='product_view'||event==='offer_select'))dataLayer.push({ecommerce:null});
   dataLayer.push({event:eventName[event],gpl_event:appEvent,...payload,...(item&&(event==='product_view'||event==='offer_select')?{ecommerce:{items:[{item_id:item.slug,item_name:item.name,item_category:item.category}]}}:{})});
  }
+ // Meta Pixel: solo PageView, Lead (WhatsApp) e InitiateCheckout, con slug/categoría pública.
+ if(event==='page_view')metaTrack('PageView');
+ if(event==='whatsapp_click')metaTrack('Lead',product?{content_name:product,content_category:products.find(p=>p.slug===product)?.category}:{content_category:category});
+ if(event==='checkout_click'&&product)metaTrack('InitiateCheckout',{content_ids:[product],content_type:'product',content_name:product});
  // Local event remains useful for previews and QA. Never include selector answers or personal data.
  window.dispatchEvent(new CustomEvent('guarani:commerce',{detail}));
 }

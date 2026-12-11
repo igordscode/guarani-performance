@@ -41,3 +41,12 @@ Para el perfil de Instagram, llevar a la persona directamente a Padel; no añadi
 Si luego hay varios destinos reales (Padel, Gym, Academy, WhatsApp y contenido), una página propia `/enlaces` puede servir como hub de marca. Debe mantener Padel como acción principal y sus propios eventos para medir si aporta clics útiles. No replicar el checkout allí.
 
 `gpl_recommendation_complete` mide que se terminó la orientación, no que se compró el programa. Los clics en WhatsApp se registran como intención de contacto con el producto o vertical; el sitio abre un mensaje prellenado, pero no lo envía, no guarda contactos y no confirma ventas. El checkout y los cobros online siguen desactivados.
+
+## Meta Pixel
+
+- ID: `3322221171299968` (conta de anúncios "CA - Guaraní Performance Lab"). Fica como fallback em `lib/meta-pixel.ts`; `NEXT_PUBLIC_META_PIXEL_ID` na Vercel sobrescreve e o valor `off` desliga o pixel.
+- Carregado direto no `app/layout.tsx` (não via GTM). Se algum dia criar uma tag de Meta no GTM, remover uma das duas para não duplicar eventos.
+- Eventos: `PageView` (primeira carga e cada navegação), `Lead` (clique em qualquer CTA de WhatsApp, com `content_name` = slug do produto ou `content_category` = modalidade) e `InitiateCheckout` (clique em "Comprar online", só aparece quando `lib/commerce.ts` tiver uma oferta aprovada com URL Hotmart).
+- Desligados de propósito: advanced matching, eventos automáticos (`autoConfig` false) e PageView automático por mudança de histórico (`disablePushState`).
+- Nunca enviar e-mail, telefone, nome, respostas do seletor nem qualquer dado de saúde ou treino.
+- Conferir: Gerenciador de Eventos → pixel → Testar eventos → abrir o site pelo link gerado.
