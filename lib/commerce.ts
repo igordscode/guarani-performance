@@ -5,7 +5,7 @@ type Offer={approved:boolean;checkoutUrl?:string;whatsapp?:string};
 // Checkout Hotmart do Padel Program. Fail-closed: sem URL válida de pay.hotmart.com,
 // o site continua só com WhatsApp. A URL pode vir do código (HOTMART_PADEL_PROGRAM)
 // ou da variável NEXT_PUBLIC_HOTMART_PADEL_PROGRAM_URL na Vercel.
-const HOTMART_PADEL_PROGRAM='';
+const HOTMART_PADEL_PROGRAM='https://pay.hotmart.com/Q108838657Q?checkoutMode=10';
 const padelProgramCheckout=process.env.NEXT_PUBLIC_HOTMART_PADEL_PROGRAM_URL||HOTMART_PADEL_PROGRAM;
 
 const offers:Partial<Record<Slug,Offer>>={
