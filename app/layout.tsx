@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 import CommerceTelemetry from '../components/CommerceTelemetry';
 import GoogleTagManager from '../components/GoogleTagManager';
+import Script from 'next/script';
+import { metaPixelBootstrap, metaPixelId } from '../lib/meta-pixel';
 import SiteChrome from '../components/SiteChrome';
 
 export const metadata: Metadata = {
@@ -21,6 +23,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body>
         <CommerceTelemetry />
         <GoogleTagManager />
+        {metaPixelId && (
+          <>
+            {/* Meta Pixel: se carga antes de hidratar; el PageView lo envía CommerceTelemetry en cada ruta. */}
+            <Script id="meta-pixel" strategy="beforeInteractive">{metaPixelBootstrap(metaPixelId)}</Script>
+            <noscript>
+              <img height="1" width="1" style={{ display: 'none' }} alt="" src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`} />
+            </noscript>
+          </>
+        )}
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
