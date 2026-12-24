@@ -1,14 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import ProgramSelector from './ProgramSelector';
-import { programWhatsAppLink, verticalInterestLink } from '../lib/whatsapp';
+import { programWhatsAppLink, verticalInterestLink, verticalQuestionLink } from '../lib/whatsapp';
 import { damAssets } from '../lib/dam-assets';
 import { commerce } from '../lib/commerce';
 
 const phases = [
   { week: '01', title: 'Adaptación', note: 'Conocé la estructura y prepará el ritmo.' },
   { week: '02', title: 'Fuerza', note: 'Una base para entrenar con intención.' },
-  { week: '03', title: 'Potencia y agilidad', note: 'La progresión prevista del ciclo.' },
+  { week: '03', title: 'Potencia y agilidad', note: 'La progresión del ciclo.' },
   { week: '04', title: 'Consolidación', note: 'Cerrá el ciclo y registrá tu experiencia.' },
 ];
 
@@ -32,7 +32,7 @@ const offers = [
     period: '/ 4 semanas',
     intro: 'Un plan adaptado a tu contexto.',
     items: ['Evaluación inicial', 'Adaptación a tu rutina y objetivos', 'Planificación individual', 'Check-in al final del ciclo'],
-    note: 'Opción principal propuesta. Su alcance está sujeto a revisión profesional.',
+    note: 'Tu plan se arma a partir de tu evaluación inicial.',
     featured: true,
   },
   {
@@ -43,16 +43,16 @@ const offers = [
     period: '/ mes',
     intro: 'Acompañamiento para dar continuidad al proceso.',
     items: ['Evaluación inicial', 'Planificación individual', 'Check-in semanal', 'Ajustes durante el mes'],
-    note: 'Servicio mensual propuesto, sujeto a disponibilidad y alcance final.',
+    note: 'Servicio mensual, sujeto a disponibilidad.',
     featured: false,
   },
 ];
 
 const faqs = [
-  ['¿Para quién está pensado?', 'La propuesta se dirige a personas adultas que juegan pádel recreativo. El plan autónomo requiere experiencia básica de entrenamiento y debe pasar por criterios de elegibilidad antes de su disponibilidad.'],
+  ['¿Para quién está pensado?', 'La propuesta se dirige a personas adultas que juegan pádel recreativo. El plan autónomo requiere experiencia básica de entrenamiento.'],
   ['¿El programa reemplaza a mi profesor o a mis partidos?', 'No. La preparación física busca complementar tu práctica de pádel y el trabajo de tu profesor.'],
-  ['¿Qué recibo en Program?', 'La versión prevista incluye doce sesiones, fichas de ejercicios, una guía educativa de preparación y recuperación, y un registro de entrenamiento. El material sigue en revisión profesional.'],
-  ['¿Qué cambia entre las tres opciones?', 'Program ofrece una estructura autónoma. Personalized suma evaluación y adaptación individual con un check-in final. Coaching propone acompañamiento mensual, revisión semanal y ajustes.'],
+  ['¿Qué recibo en Program?', 'Doce sesiones, fichas de ejercicios, una guía educativa de preparación y recuperación, y un registro de entrenamiento.'],
+  ['¿Qué cambia entre las tres opciones?', 'Program ofrece una estructura autónoma. Personalized suma evaluación y adaptación individual con un check-in final. Coaching suma acompañamiento mensual, revisión semanal y ajustes.'],
   ['¿Puedo empezar hoy o pagar ahora?', 'Todavía no. La compra está deshabilitada mientras se completan las revisiones profesionales, técnicas y operativas.'],
   ['¿Sirve para tratar una lesión?', 'No es un tratamiento ni una evaluación clínica. Si tenés dolor, lesión o una restricción de salud, consultá a un profesional de salud antes de entrenar.'],
 ];
@@ -64,13 +64,13 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
     lede: 'Prepare seu físico entre as partidas, com uma estrutura de quatro semanas que complementa sua rotina de pádel.', plans: 'CONHEÇA OS PROGRAMAS', method: 'COMO FUNCIONA', audience: 'PARA JOGADORES RECREATIVOS ADULTOS · CONTEÚDO EM REVISÃO',
     ribbon: ['semanas', 'sessões Program', 'níveis de acompanhamento'],
     introKicker: 'O ESPAÇO ENTRE AS PARTIDAS', introTitle: <>VOCÊ JOGA PÁDEL.<br /><em>E COMO TREINA<br />ENTRE AS PARTIDAS?</em></>, intro1: 'A quadra é uma parte do seu jogo. A preparação física pode ajudar a organizar o que você faz entre uma partida e outra, considerando sua rotina, seu tempo e o nível de acompanhamento que escolher.', intro2: 'Guaraní Padel propõe um ciclo de treinamento estruturado para complementar sua prática. Sem promessas de resultados: mais clareza para o seu processo.', journey: 'CONHEÇA O PERCURSO',
-    focus: 'A PROPOSTA', bodyTitle: <>O CORPO<br /><em>TAMBÉM JOGA.</em></>, pillars: [['Força','Uma preparação organizada que complementa o trabalho na quadra.'],['Movimento','Deslocamento e controle corporal fazem parte da estrutura prevista.'],['Recuperação','Preparação e recuperação incluídas como material educativo geral.']],
-    cycle: 'O CICLO / QUATRO SEMANAS', cycleTitle: <>UM PLANO. QUATRO ETAPAS.<br /><em>SEU RITMO.</em></>, cycleIntro: 'A sequência apresenta a estrutura prevista do ciclo. As orientações completas dependem de revisão profissional antes da entrega.', phaseNames: [['Adaptação','Conheça a estrutura e prepare o ritmo.'],['Força','Uma base para treinar com intenção.'],['Potência e agilidade','A progressão prevista do ciclo.'],['Consolidação','Conclua o ciclo e registre sua experiência.']], cycleFoot: 'ESTRUTURA DO PROGRAMA', cycleDisclaimer: 'A duração indica o ciclo; não garante um resultado físico ou esportivo.',
-    material: 'MATERIAIS PREVISTOS', materialTitle: <>UM GUIA PARA<br /><em>CADA ETAPA.</em></>, materialIntro: 'O pacote reúne planejamento, referências de exercícios e registro do processo. Os materiais estão em revisão e ainda não estão disponíveis para compra.', deliverables: [['Guia do atleta','Orientações para entender o ciclo.'],['Plano de quatro semanas','Doze sessões para Program.'],['Biblioteca de exercícios','Fichas previstas para o programa.'],['Preparação e recuperação','Informação geral, sem prescrição individual.'],['Registro de treinamento','Um espaço para anotar sua experiência.']],
-    offersTitle: 'TRÊS FORMAS DE ACOMPANHAMENTO', offersHeading: <>ESCOLHA COMO<br /><em>EVOLUIR.</em></>, offersIntro: 'Os preços foram aprovados para um futuro teste comercial. A compra permanece desativada até a conclusão das verificações necessárias.', offerIntros: ['Uma estrutura para treinar por conta própria.','Um plano adaptado ao seu contexto.','Acompanhamento para dar continuidade ao processo.'], offerItems: [['12 sessões organizadas','17 fichas de exercícios','Guia de preparação e recuperação','Registro de treinamento'],['Avaliação inicial','Adaptação à sua rotina e objetivos','Planejamento individual','Check-in ao final do ciclo'],['Avaliação inicial','Planejamento individual','Check-in semanal','Ajustes durante o mês']], offerNotes: ['Para adultos elegíveis com experiência básica de treinamento.','Opção principal proposta. O escopo depende de revisão profissional.','Serviço mensal proposto, sujeito à disponibilidade e ao escopo final.'], featured: 'OPÇÃO PRINCIPAL PROPOSTA', format: 'VER FORMATO', buy: 'COMPRAR PELO WHATSAPP', offerCaption: 'Gs. = guaranis paraguaios. O botão abre uma mensagem com o plano escolhido para consultar os próximos passos. Os preços podem mudar e ainda não há cobranças ativas.',
+    focus: 'A PROPOSTA', bodyTitle: <>O CORPO<br /><em>TAMBÉM JOGA.</em></>, pillars: [['Força','Uma preparação organizada que complementa o trabalho na quadra.'],['Movimento','Deslocamento e controle corporal fazem parte da estrutura.'],['Recuperação','Preparação e recuperação incluídas como material educativo geral.']],
+    cycle: 'O CICLO / QUATRO SEMANAS', cycleTitle: <>UM PLANO. QUATRO ETAPAS.<br /><em>SEU RITMO.</em></>, cycleIntro: 'A sequência apresenta a estrutura prevista do ciclo. As orientações completas dependem de revisão profissional antes da entrega.', phaseNames: [['Adaptação','Conheça a estrutura e prepare o ritmo.'],['Força','Uma base para treinar com intenção.'],['Potência e agilidade','A progressão do ciclo.'],['Consolidação','Conclua o ciclo e registre sua experiência.']], cycleFoot: 'ESTRUTURA DO PROGRAMA', cycleDisclaimer: 'A duração indica o ciclo; não garante um resultado físico ou esportivo.',
+    material: 'OS MATERIAIS', materialTitle: <>UM GUIA PARA<br /><em>CADA ETAPA.</em></>, materialIntro: 'O pacote reúne planejamento, referências de exercícios e registro do processo. Os materiais estão em revisão e ainda não estão disponíveis para compra.', deliverables: [['Guia do atleta','Orientações para entender o ciclo.'],['Plano de quatro semanas','Doze sessões para Program.'],['Biblioteca de exercícios','Fichas dos exercícios do programa.'],['Preparação e recuperação','Informação geral, sem prescrição individual.'],['Registro de treinamento','Um espaço para anotar sua experiência.']],
+    offersTitle: 'TRÊS FORMAS DE ACOMPANHAMENTO', offersHeading: <>ESCOLHA COMO<br /><em>EVOLUIR.</em></>, offersIntro: 'Os preços foram aprovados para um futuro teste comercial. A compra permanece desativada até a conclusão das verificações necessárias.', offerIntros: ['Uma estrutura para treinar por conta própria.','Um plano adaptado ao seu contexto.','Acompanhamento para dar continuidade ao processo.'], offerItems: [['12 sessões organizadas','17 fichas de exercícios','Guia de preparação e recuperação','Registro de treinamento'],['Avaliação inicial','Adaptação à sua rotina e objetivos','Planejamento individual','Check-in ao final do ciclo'],['Avaliação inicial','Planejamento individual','Check-in semanal','Ajustes durante o mês']], offerNotes: ['Para adultos elegíveis com experiência básica de treinamento.','Seu plano é montado a partir da avaliação inicial.','Serviço mensal, sujeito à disponibilidade.'], featured: 'OPÇÃO PRINCIPAL', format: 'VER FORMATO', buy: 'COMPRAR PELO WHATSAPP', offerCaption: 'Gs. = guaranis paraguaios. O botão abre uma mensagem com o plano escolhido para consultar os próximos passos. Os preços podem mudar e ainda não há cobranças ativas.',
     selectorKicker: 'ORIENTAÇÃO INICIAL', selectorTitle: <>QUAL NÍVEL DE<br /><em>ACOMPANHAMENTO COMBINA COM VOCÊ?</em></>, selectorIntro: 'Responda a algumas perguntas para comparar as modalidades. É uma orientação comercial, não uma avaliação física ou clínica.',
     professionalKicker: 'SOBRE A PROPOSTA', professionalTitle: <>TREINAMENTO COM<br /><em>CRITÉRIO E CLAREZA.</em></>, professionalText1: 'Cada proposta da Guaraní apresenta seu escopo e sua disponibilidade com clareza. Este programa está em preparação e será disponibilizado após as revisões profissionais e operacionais previstas.', professionalText2: 'O conteúdo não oferece atendimento clínico, tratamento de lesões nem planos nutricionais individuais.',
-    faqKicker: 'ANTES DE COMEÇAR', faqTitle: <>PERGUNTAS<br /><em>FREQUENTES.</em></>, faq: [['Para quem foi pensado?','A proposta é voltada a adultos que jogam pádel recreativo. O plano autônomo exige experiência básica de treinamento e passará por critérios de elegibilidade antes de ficar disponível.'],['O programa substitui meu professor ou minhas partidas?','Não. A preparação física busca complementar sua prática de pádel e o trabalho do seu professor.'],['O que recebo no Program?','A versão prevista inclui doze sessões, fichas de exercícios, um guia educativo de preparação e recuperação e um registro de treinamento. O material está em revisão profissional.'],['O que muda entre as três opções?','Program oferece uma estrutura autônoma. Personalized acrescenta avaliação e adaptação individual com check-in final. Coaching propõe acompanhamento mensal, revisão semanal e ajustes.'],['Posso começar hoje ou pagar agora?','Ainda não. A compra está desativada enquanto são concluídas as revisões profissionais, técnicas e operacionais.'],['Serve para tratar uma lesão?','Não é tratamento nem avaliação clínica. Se você tem dor, lesão ou alguma restrição de saúde, consulte um profissional de saúde antes de treinar.']],
+    faqKicker: 'ANTES DE COMEÇAR', faqTitle: <>PERGUNTAS<br /><em>FREQUENTES.</em></>, faq: [['Para quem foi pensado?','A proposta é voltada a adultos que jogam pádel recreativo. O plano autônomo exige experiência básica de treinamento.'],['O programa substitui meu professor ou minhas partidas?','Não. A preparação física busca complementar sua prática de pádel e o trabalho do seu professor.'],['O que recebo no Program?','Doze sessões, fichas de exercícios, um guia educativo de preparação e recuperação e um registro de treinamento.'],['O que muda entre as três opções?','Program oferece uma estrutura autônoma. Personalized acrescenta avaliação e adaptação individual com check-in final. Coaching acrescenta acompanhamento mensal, revisão semanal e ajustes.'],['Posso começar hoje ou pagar agora?','Ainda não. A compra está desativada enquanto são concluídas as revisões profissionais, técnicas e operacionais.'],['Serve para tratar uma lesão?','Não é tratamento nem avaliação clínica. Se você tem dor, lesão ou alguma restrição de saúde, consulte um profissional de saúde antes de treinar.']],
     interestLabel: 'GUARANÍ PADEL / EM PREPARAÇÃO', interestTitle: <>SEU PRÓXIMO NÍVEL<br /><em>COMEÇA FORA<br />DA QUADRA.</em></>, interestText: 'Estamos concluindo as revisões profissionais, técnicas e operacionais. Se quiser receber novidades ou consultar quando estará disponível, fale conosco pelo WhatsApp. O site não salva seus dados nem processa pagamentos.', interestCta: 'QUERO RECEBER NOVIDADES',
   } : null;
   const phasesToShow = pt ? phases.map((phase, index) => ({ ...phase, title: text!.phaseNames[index][0], note: text!.phaseNames[index][1] })) : phases;
@@ -129,7 +129,7 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
 
         <section className="principles-band" aria-label={pt ? 'Pilares da preparação' : 'Pilares de preparación'}>
         <div className="principle-lead"><span className="eyebrow">{pt ? text!.focus : 'EL ENFOQUE'}</span><h2>{pt ? text!.bodyTitle : <>El cuerpo<br /><em>también juega.</em></>}</h2></div>
-        {(pt ? text!.pillars : [['Fuerza','Una preparación organizada que complementa el trabajo en cancha.'],['Movimiento','Desplazamiento y control corporal forman parte de la estructura prevista.'],['Recuperación','Preparación y recuperación incluidas como material educativo general.']]).map(([title,description],index)=><article key={title}><span>0{index+1} /</span><h3>{title}</h3><p>{description}</p></article>)}
+        {(pt ? text!.pillars : [['Fuerza','Una preparación organizada que complementa el trabajo en cancha.'],['Movimiento','Desplazamiento y control corporal forman parte de la estructura.'],['Recuperación','Preparación y recuperación incluidas como material educativo general.']]).map(([title,description],index)=><article key={title}><span>0{index+1} /</span><h3>{title}</h3><p>{description}</p></article>)}
       </section>
 
       <section className="cycle-section section-frame" id="recorrido">
@@ -143,9 +143,9 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
 
       <section className="deliverables-section">
         <div className="section-frame deliverables-layout">
-          <div className="deliverables-intro"><div className="section-kicker"><span>03</span><span>{pt ? text!.material : 'EL MATERIAL PREVISTO'}</span></div><h2>{pt ? text!.materialTitle : <>Una guía para<br /><em>cada paso.</em></>}</h2><p>{programCheckout ? (pt ? 'O pacote reúne planejamento, referências de exercícios e registro do processo. No Program, o acesso chega por e-mail logo após a compra.' : 'El paquete combina planificación, referencias de ejercicio y registro del proceso. En Program, el acceso llega por correo apenas se confirma la compra.') : (pt ? text!.materialIntro : 'El paquete combina planificación, referencias de ejercicio y registro del proceso. Los materiales siguen en revisión y todavía no están disponibles para compra.')}</p></div>
+          <div className="deliverables-intro"><div className="section-kicker"><span>03</span><span>{pt ? text!.material : 'EL MATERIAL'}</span></div><h2>{pt ? text!.materialTitle : <>Una guía para<br /><em>cada paso.</em></>}</h2><p>{programCheckout ? (pt ? 'O pacote reúne planejamento, referências de exercícios e registro do processo. No Program, o acesso chega por e-mail logo após a compra.' : 'El paquete combina planificación, referencias de ejercicio y registro del proceso. En Program, el acceso llega por correo apenas se confirma la compra.') : (pt ? text!.materialIntro : 'El paquete combina planificación, referencias de ejercicio y registro del proceso. Los materiales siguen en revisión y todavía no están disponibles para compra.')}</p></div>
           <div className="deliverable-list">
-            {(['START','TRAIN','MOVE','RECOVER','TRACK']).map((label,index)=><div key={label}><span>{label}</span><strong>{pt ? text!.deliverables[index][0] : ['Guía del atleta','Plan de cuatro semanas','Biblioteca de ejercicios','Preparación y recuperación','Registro de entrenamiento'][index]}</strong><small>{pt ? text!.deliverables[index][1] : ['Orientación para entender el ciclo.','Doce sesiones para Program.','Fichas previstas para el programa.','Información general, no prescripción individual.','Un espacio para anotar tu experiencia.'][index]}</small><b>0{index+1}</b></div>)}
+            {(['START','TRAIN','MOVE','RECOVER','TRACK']).map((label,index)=><div key={label}><span>{label}</span><strong>{pt ? text!.deliverables[index][0] : ['Guía del atleta','Plan de cuatro semanas','Biblioteca de ejercicios','Preparación y recuperación','Registro de entrenamiento'][index]}</strong><small>{pt ? text!.deliverables[index][1] : ['Orientación para entender el ciclo.','Doce sesiones para Program.','Fichas de los ejercicios del programa.','Información general, no prescripción individual.','Un espacio para anotar tu experiencia.'][index]}</small><b>0{index+1}</b></div>)}
           </div>
         </div>
       </section>
@@ -156,7 +156,7 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
         <div className="offer-grid">
           {offersToShow.map((offer) => (
             <article className={`offer-card${offer.featured ? ' offer-card-featured' : ''}`} key={offer.slug}>
-              <div className="offer-top"><span>{offer.number} / GUARANÍ PADEL</span>{offer.featured && <span className="offer-proposed">{pt ? text!.featured : 'OPCIÓN PRINCIPAL PROPUESTA'}</span>}</div>
+              <div className="offer-top"><span>{offer.number} / GUARANÍ PADEL</span>{offer.featured && <span className="offer-proposed">{pt ? text!.featured : 'OPCIÓN PRINCIPAL'}</span>}</div>
               <h3>{offer.name}</h3>
               <p className="offer-intro">{offer.intro}</p>
               <p className="offer-price"><strong>{offer.price}</strong><span>{pt ? offer.period.replace('/ mes','/ mês') : offer.period}</span></p>
@@ -196,7 +196,7 @@ export default function PadelLanding({ locale = 'es-PY' }: { locale?: 'es-PY' | 
         <p className="eyebrow">{programCheckout ? (pt ? 'GUARANÍ PADEL / ENTRE PARTIDAS' : 'GUARANÍ PADEL / ENTRE PARTIDOS') : pt ? text!.interestLabel : 'GUARANÍ PADEL / EN PREPARACIÓN'}</p><h2>{pt ? text!.interestTitle : <>Tu próximo nivel<br /><em>empieza fuera<br />de la cancha.</em></>}</h2>
         <p>{programCheckout ? (pt ? 'Comece hoje com o Program: o pagamento é feito no checkout seguro da Hotmart e o acesso chega por e-mail. Se tiver dúvidas, fale conosco pelo WhatsApp.' : 'Empezá hoy con Program: el pago se hace en el checkout seguro de Hotmart y el acceso llega por correo. Si tenés dudas, escribinos por WhatsApp.') : pt ? text!.interestText : 'Estamos completando la revisión profesional, técnica y operativa. Si querés recibir novedades o consultar cuándo se habilita, escribinos por WhatsApp. El sitio no guarda tus datos ni procesa pagos.'}</p>
         {programCheckout && <a className="button button-gold" href={programCheckout} data-commerce-event="checkout_click" data-product="padel-program">{pt ? 'COMPRAR PROGRAM' : 'Comprar Program'}</a>}
-        <a className="button button-light" href={verticalInterestLink('Padel', undefined, pt ? 'pt-BR' : 'es-PY')} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-category="padel">{programCheckout ? (pt ? 'DÚVIDAS NO WHATSAPP' : 'Consultas por WhatsApp') : pt ? text!.interestCta : 'Quiero recibir novedades'}</a>
+        <a className="button button-light" href={(programCheckout ? verticalQuestionLink('Padel', pt ? 'pt-BR' : 'es-PY') : verticalInterestLink('Padel', undefined, pt ? 'pt-BR' : 'es-PY'))} target="_blank" rel="noreferrer" data-commerce-event="whatsapp_click" data-category="padel">{programCheckout ? (pt ? 'DÚVIDAS NO WHATSAPP' : 'Consultas por WhatsApp') : pt ? text!.interestCta : 'Quiero recibir novedades'}</a>
         <span className="interest-signoff">{pt ? 'SEU POTENCIAL. EM EVOLUÇÃO.' : 'TU POTENCIAL. EN EVOLUCIÓN.'}</span>
       </section>
     </main>

@@ -14,6 +14,11 @@ export function verticalInterestLink(vertical: string, topic?: string, locale: W
   return whatsappLink(`Hola, quiero dejar registrado mi interés${subject} y recibir novedades sobre su lanzamiento. ¿Me podés mantener al tanto?`);
 }
 
+export function verticalQuestionLink(vertical: string, locale: WhatsAppLocale = 'es-PY') {
+  if (locale === 'pt-BR') return whatsappLink(`Olá, tenho uma dúvida sobre os planos de Guaraní ${vertical}.`);
+  return whatsappLink(`Hola, tengo una consulta sobre los planes de Guaraní ${vertical}.`);
+}
+
 export function programWhatsAppLink(name: string, details: string, vertical = 'Padel', locale: WhatsAppLocale = 'es-PY') {
   if (locale === 'pt-BR') return whatsappLink(`Olá, tenho interesse no plano ${name} de Guaraní ${vertical} (${details}). Quero consultar a disponibilidade e os próximos passos para contratar.`);
   return whatsappLink(`Hola, me interesa el plan ${name} de Guaraní ${vertical} (${details}). Quiero consultar disponibilidad y próximos pasos para contratarlo.`);
