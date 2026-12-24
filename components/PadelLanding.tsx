@@ -8,7 +8,7 @@ import { commerce } from '../lib/commerce';
 const phases = [
   { week: '01', title: 'Adaptación', note: 'Conocé la estructura y prepará el ritmo.' },
   { week: '02', title: 'Fuerza', note: 'Una base para entrenar con intención.' },
-  { week: '03', title: 'Potencia y agilidad', note: 'La progresión prevista del ciclo.' },
+  { week: '03', title: 'Potencia y agilidad', note: 'La progresión del ciclo.' },
   { week: '04', title: 'Consolidación', note: 'Cerrá el ciclo y registrá tu experiencia.' },
 ];
 
